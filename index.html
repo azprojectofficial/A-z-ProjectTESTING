@@ -4,12 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07100c">
+<meta name="theme-color" content="#07120c">
 <title>A-Z Project</title>
 
 <style>
 :root {
-    --bg: #070d0a;
+    --bg: #07120c;
+    --red: #dc3038;
+    --green: #168044;
+    --gold: #f5c84b;
+    --white: #f8fafc;
 }
 
 * {
@@ -19,35 +23,37 @@
 body {
     margin: 0;
     min-height: 100vh;
-    padding: 65px 22px 75px;
+    padding: 35px 22px 65px;
     overflow-x: hidden;
     color: white;
     font-family: system-ui, sans-serif;
-    background: var(--bg);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(20,105,55,.22), transparent 55%),
+        linear-gradient(145deg,#07120c,#0a1710 55%,#07100b);
     position: relative;
 }
 
-/* Christmas ambient background */
+/* Background atmosphere */
 
 body::before {
     content: "";
     position: fixed;
-    inset: -30%;
-    z-index: -2;
+    inset: -20%;
+    z-index: 0;
     pointer-events: none;
     background:
-        radial-gradient(ellipse at 20% 20%,rgba(20,130,65,.17),transparent 40%),
-        radial-gradient(ellipse at 80% 70%,rgba(180,25,45,.13),transparent 40%),
-        radial-gradient(ellipse at 50% 100%,rgba(180,140,30,.08),transparent 45%);
-    animation: ambient 15s ease-in-out infinite alternate;
+        radial-gradient(ellipse at 15% 20%,rgba(20,130,65,.12),transparent 40%),
+        radial-gradient(ellipse at 85% 75%,rgba(180,25,40,.09),transparent 40%);
+    animation: ambient 18s ease-in-out infinite alternate;
 }
 
 body::after {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
     pointer-events: none;
+    opacity: .45;
     background-image:
         linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
         linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
@@ -56,16 +62,16 @@ body::after {
 }
 
 @keyframes ambient {
-    0% { transform: translate(-2%,0) scale(1); }
-    100% { transform: translate(2%,-2%) scale(1.08); }
+    from { transform: translate(-1%,0) scale(1); }
+    to { transform: translate(1%,-1%) scale(1.06); }
 }
 
-/* Falling snow */
+/* Snow */
 
 .snowfall {
     position: fixed;
     inset: 0;
-    z-index: 0;
+    z-index: 4;
     pointer-events: none;
     overflow: hidden;
 }
@@ -76,170 +82,189 @@ body::after {
     position: absolute;
     inset: -100% 0 0;
     background-image:
-        radial-gradient(2px 2px at 40px 60px,white 50%,transparent 100%),
-        radial-gradient(3px 3px at 130px 180px,rgba(255,255,255,.8) 50%,transparent 100%),
-        radial-gradient(2px 2px at 260px 90px,white 50%,transparent 100%),
-        radial-gradient(3px 3px at 350px 250px,rgba(255,255,255,.7) 50%,transparent 100%),
-        radial-gradient(2px 2px at 480px 140px,white 50%,transparent 100%),
-        radial-gradient(3px 3px at 570px 300px,rgba(255,255,255,.8) 50%,transparent 100%),
-        radial-gradient(2px 2px at 690px 40px,white 50%,transparent 100%),
-        radial-gradient(3px 3px at 780px 210px,rgba(255,255,255,.7) 50%,transparent 100%);
-    background-size: 850px 350px;
-    animation: snowfall 17s linear infinite;
+        radial-gradient(3px 3px at 20px 40px,white,transparent),
+        radial-gradient(2px 2px at 80px 120px,white,transparent),
+        radial-gradient(3px 3px at 160px 220px,white,transparent),
+        radial-gradient(2px 2px at 240px 80px,white,transparent),
+        radial-gradient(3px 3px at 320px 180px,white,transparent),
+        radial-gradient(2px 2px at 400px 50px,white,transparent),
+        radial-gradient(3px 3px at 480px 250px,white,transparent),
+        radial-gradient(2px 2px at 560px 140px,white,transparent);
+    background-size: 600px 300px;
+    animation: snowFall 18s linear infinite;
+    opacity: .55;
 }
 
 .snowfall::after {
-    opacity: .55;
-    background-size: 600px 280px;
-    animation: snowfall 25s linear infinite;
-    animation-delay: -12s;
+    background-size: 430px 250px;
+    animation-duration: 27s;
+    animation-delay: -10s;
+    opacity: .3;
+    transform: scale(1.3);
 }
 
-@keyframes snowfall {
-    from { transform: translate3d(0,-10%,0); }
-    to { transform: translate3d(45px,100%,0); }
+@keyframes snowFall {
+    from { transform: translateY(-20%); }
+    to { transform: translateY(120%); }
 }
 
-/* Christmas lights across top */
+/* Christmas lights */
 
 .christmas-lights {
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 53px;
-    z-index: 5;
+    height: 55px;
+    z-index: 8;
     pointer-events: none;
 }
 
 .light-wire {
     position: absolute;
-    top: 0;
+    top: 7px;
     left: -2%;
     width: 104%;
-    height: 27px;
-    border-bottom: 2px solid rgba(160,160,160,.5);
-    border-radius: 0 0 50% 50%;
+    height: 24px;
+    border-top: 2px solid #263b2d;
+    border-radius: 50%;
+    transform: rotate(.5deg);
+}
+
+.bulbs {
+    position: absolute;
+    top: 7px;
+    left: 2%;
+    width: 96%;
+    display: flex;
+    justify-content: space-around;
 }
 
 .bulb {
-    position: absolute;
-    top: 23px;
     width: 11px;
-    height: 15px;
+    height: 16px;
     border-radius: 50% 50% 45% 45%;
+    position: relative;
     animation: bulbGlow 2s ease-in-out infinite alternate;
 }
 
-.bulb:nth-child(2) { left: 4%; background: #ff3333; box-shadow: 0 0 12px #ff3333; }
-.bulb:nth-child(3) { left: 12%; background: #35e66b; box-shadow: 0 0 12px #35e66b; animation-delay: .4s; }
-.bulb:nth-child(4) { left: 20%; background: #ffe45c; box-shadow: 0 0 12px #ffe45c; animation-delay: .8s; }
-.bulb:nth-child(5) { left: 28%; background: #55caff; box-shadow: 0 0 12px #55caff; animation-delay: .2s; }
-.bulb:nth-child(6) { left: 36%; background: #ff3333; box-shadow: 0 0 12px #ff3333; animation-delay: .6s; }
-.bulb:nth-child(7) { left: 44%; background: #35e66b; box-shadow: 0 0 12px #35e66b; animation-delay: 1s; }
-.bulb:nth-child(8) { left: 52%; background: #ffe45c; box-shadow: 0 0 12px #ffe45c; animation-delay: .3s; }
-.bulb:nth-child(9) { left: 60%; background: #55caff; box-shadow: 0 0 12px #55caff; animation-delay: .7s; }
-.bulb:nth-child(10) { left: 68%; background: #ff3333; box-shadow: 0 0 12px #ff3333; animation-delay: .1s; }
-.bulb:nth-child(11) { left: 76%; background: #35e66b; box-shadow: 0 0 12px #35e66b; animation-delay: .5s; }
-.bulb:nth-child(12) { left: 84%; background: #ffe45c; box-shadow: 0 0 12px #ffe45c; animation-delay: .9s; }
-.bulb:nth-child(13) { left: 92%; background: #55caff; box-shadow: 0 0 12px #55caff; animation-delay: .4s; }
+.bulb::before {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    top: -4px;
+    left: 3px;
+    background: #384b3b;
+    border-radius: 2px;
+}
+
+.bulb:nth-child(4n+1) {
+    background: #e73535;
+    box-shadow: 0 0 12px #e73535;
+}
+
+.bulb:nth-child(4n+2) {
+    background: #f5c84b;
+    box-shadow: 0 0 12px #f5c84b;
+    animation-delay: .4s;
+}
+
+.bulb:nth-child(4n+3) {
+    background: #25bd68;
+    box-shadow: 0 0 12px #25bd68;
+    animation-delay: .8s;
+}
+
+.bulb:nth-child(4n) {
+    background: #f8fafc;
+    box-shadow: 0 0 12px #f8fafc;
+    animation-delay: 1.2s;
+}
 
 @keyframes bulbGlow {
-    from { filter: brightness(.65); }
-    to { filter: brightness(1.5); }
+    from { filter: brightness(.75); }
+    to { filter: brightness(1.3); }
 }
 
-/* Christmas trees */
+/* Large background trees */
 
-.christmas-tree {
+.background-tree {
     position: fixed;
-    bottom: 0;
-    width: 125px;
-    height: 205px;
-    z-index: 0;
+    bottom: -15px;
+    z-index: 1;
+    width: 115px;
+    height: 180px;
     pointer-events: none;
-    opacity: .85;
+    opacity: .48;
 }
 
-.tree-left {
-    left: 5px;
+.background-tree.left {
+    left: 12px;
 }
 
-.tree-right {
-    right: 5px;
+.background-tree.right {
+    right: 12px;
     transform: scaleX(-1);
 }
 
-.tree-body {
+.background-tree .layer {
     position: absolute;
-    bottom: 18px;
-    left: 0;
-    width: 125px;
-    height: 185px;
-    background:
-        radial-gradient(circle at 35% 35%,#ffdf59 0 3px,transparent 4px),
-        radial-gradient(circle at 65% 27%,#ff4242 0 3px,transparent 4px),
-        radial-gradient(circle at 47% 53%,#54caff 0 3px,transparent 4px),
-        radial-gradient(circle at 72% 61%,#ffe45c 0 3px,transparent 4px),
-        radial-gradient(circle at 27% 69%,#ff4242 0 3px,transparent 4px),
-        radial-gradient(circle at 58% 78%,#55e77b 0 3px,transparent 4px),
-        radial-gradient(circle at 45% 15%,#ffe45c 0 3px,transparent 4px),
-        linear-gradient(135deg,#116c37,#06351d);
-    clip-path: polygon(
-        50% 0,
-        100% 48%,
-        78% 48%,
-        100% 75%,
-        73% 75%,
-        100% 100%,
-        0 100%,
-        27% 75%,
-        0 75%,
-        22% 48%,
-        0 48%
-    );
-    filter: drop-shadow(0 0 10px rgba(20,180,75,.25));
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #126333;
 }
 
-.tree-trunk {
+.background-tree .one {
+    top: 15px;
+    border-left-width: 27px;
+    border-right-width: 27px;
+    border-bottom-width: 48px;
+}
+
+.background-tree .two {
+    top: 43px;
+    border-left-width: 40px;
+    border-right-width: 40px;
+    border-bottom-width: 62px;
+}
+
+.background-tree .three {
+    top: 78px;
+    border-left-width: 55px;
+    border-right-width: 55px;
+    border-bottom-width: 75px;
+}
+
+.background-tree .trunk {
     position: absolute;
-    bottom: 0;
+    top: 145px;
     left: 51px;
-    width: 24px;
-    height: 30px;
-    background: #684021;
+    width: 13px;
+    height: 28px;
+    background: #70452a;
 }
 
-.tree-star {
+.background-tree .star {
     position: absolute;
-    top: -9px;
-    left: 49px;
-    color: #ffe45c;
-    font-size: 24px;
-    text-shadow: 0 0 12px #ffe45c;
-    z-index: 2;
-}
-
-.tree-left .tree-body {
-    animation: treeLights 3s ease-in-out infinite alternate;
-}
-
-.tree-right .tree-body {
-    animation: treeLights 3s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes treeLights {
-    from { filter: brightness(.8); }
-    to { filter: brightness(1.3); }
+    top: -4px;
+    left: 48px;
+    color: var(--gold);
+    font-size: 20px;
+    text-shadow: 0 0 12px var(--gold);
 }
 
 /* Header */
 
 .header-container {
     position: relative;
-    z-index: 1;
+    z-index: 5;
     text-align: center;
-    margin: 0 auto 35px;
+    margin: 22px auto 35px;
     animation: fadeDown .7s ease both;
 }
 
@@ -252,27 +277,28 @@ h1 {
     background: linear-gradient(
         100deg,
         #ffffff 10%,
-        #e74b4b 35%,
-        #35d879 60%,
-        #ffffff 85%
+        #e83c42 35%,
+        #f5c84b 55%,
+        #39b86b 75%,
+        #ffffff 95%
     );
-    background-size: 200% auto;
+    background-size: 250% auto;
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
-    animation: titleShine 7s linear infinite;
-    filter: drop-shadow(0 0 18px rgba(30,180,90,.2));
+    animation: titleShine 8s linear infinite;
+    filter: drop-shadow(0 0 18px rgba(35,160,80,.2));
 }
 
 @keyframes titleShine {
-    to { background-position: 200% center; }
+    to { background-position: 250% center; }
 }
 
 /* Controls */
 
 .controls {
     position: relative;
-    z-index: 1;
+    z-index: 5;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -295,15 +321,15 @@ h1 {
     top: 50%;
     transform: translateY(-53%);
     font-size: 23px;
-    color: #8490aa;
+    color: #b5c9bb;
 }
 
 .search-input,
 .sort-btn {
     min-height: 46px;
-    border: 1px solid rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.12);
     border-radius: 10px;
-    background: rgba(20,25,25,.9);
+    background: rgba(9,25,15,.9);
     color: white;
     font: inherit;
     outline: none;
@@ -316,12 +342,12 @@ h1 {
 }
 
 .search-input::placeholder {
-    color: #73788c;
+    color: #87998c;
 }
 
 .search-input:focus {
-    border-color: #28b866;
-    box-shadow: 0 0 20px rgba(40,184,102,.16);
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(245,200,75,.15);
 }
 
 .sort-btn {
@@ -335,16 +361,16 @@ h1 {
 
 .sort-btn:hover,
 .sort-btn.active {
-    border-color: #28b866;
-    background: rgba(40,184,102,.1);
-    box-shadow: 0 0 18px rgba(40,184,102,.15);
+    border-color: var(--red);
+    background: rgba(220,48,56,.15);
+    box-shadow: 0 0 18px rgba(220,48,56,.15);
 }
 
 /* Game grid */
 
 .container {
     position: relative;
-    z-index: 1;
+    z-index: 5;
     display: grid;
     grid-template-columns: repeat(4,minmax(0,1fr));
     gap: 17px;
@@ -356,8 +382,8 @@ h1 {
 /* Cards */
 
 .card {
-    --theme-color: #6366f1;
-    --glow-color: rgba(99,102,241,.25);
+    --theme-color: #dc3038;
+    --glow-color: rgba(220,48,56,.18);
 
     position: relative;
     display: flex;
@@ -366,12 +392,12 @@ h1 {
     justify-content: center;
     min-width: 0;
     min-height: 178px;
-    padding: 22px 15px 17px;
+    padding: 24px 15px 17px;
     overflow: hidden;
     isolation: isolate;
     text-align: center;
 
-    border: 1px solid rgba(255,255,255,.075);
+    border: 1px solid rgba(255,255,255,.1);
     border-radius: 15px;
 
     background:
@@ -380,7 +406,7 @@ h1 {
             var(--glow-color),
             transparent 75%
         ),
-        linear-gradient(145deg,#181c1b,#0b110e 75%);
+        linear-gradient(145deg,#14251a,#0b1710 75%);
 
     box-shadow:
         0 12px 30px rgba(0,0,0,.35),
@@ -395,7 +421,7 @@ h1 {
     animation-delay: calc(var(--i,0) * 25ms);
 }
 
-/* Moving light inside cards */
+/* Card shine */
 
 .card::before {
     content: "";
@@ -420,25 +446,102 @@ h1 {
     left: 15%;
     width: 70%;
     height: 2px;
-    opacity: .35;
+    opacity: .6;
     background: linear-gradient(
         90deg,
         transparent,
-        var(--theme-color),
+        var(--gold),
+        var(--red),
+        var(--green),
         transparent
     );
     filter: blur(1px);
 }
 
-/* Accent line */
+/* Christmas tree on every card */
+
+.card-tree {
+    position: absolute;
+    top: 9px;
+    right: 11px;
+    width: 34px;
+    height: 49px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.tree-star {
+    position: absolute;
+    top: -5px;
+    left: 12px;
+    color: var(--gold);
+    font-size: 12px;
+    text-shadow: 0 0 8px var(--gold);
+}
+
+.tree-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #087a38;
+    filter: drop-shadow(0 0 4px rgba(22,163,74,.35));
+}
+
+.tree-top {
+    top: 5px;
+    border-left-width: 9px;
+    border-right-width: 9px;
+    border-bottom-width: 15px;
+}
+
+.tree-middle {
+    top: 13px;
+    border-left-width: 13px;
+    border-right-width: 13px;
+    border-bottom-width: 19px;
+}
+
+.tree-bottom {
+    top: 22px;
+    border-left-width: 17px;
+    border-right-width: 17px;
+    border-bottom-width: 21px;
+}
+
+.tree-trunk {
+    position: absolute;
+    top: 42px;
+    left: 15px;
+    width: 5px;
+    height: 7px;
+    background: #854d27;
+}
+
+.tree-lights {
+    position: absolute;
+    inset: 9px 5px 5px;
+    background:
+        radial-gradient(circle at 50% 15%, #facc15 2px, transparent 3px),
+        radial-gradient(circle at 30% 38%, #ef4444 2px, transparent 3px),
+        radial-gradient(circle at 70% 48%, #facc15 2px, transparent 3px),
+        radial-gradient(circle at 42% 70%, #ef4444 2px, transparent 3px),
+        radial-gradient(circle at 75% 80%, #facc15 2px, transparent 3px);
+    filter: drop-shadow(0 0 3px rgba(250,204,21,.7));
+}
+
+/* Card accent */
 
 .game-graphic {
     width: 36px;
     height: 3px;
     margin-bottom: 16px;
     border-radius: 10px;
-    background: var(--theme-color);
-    box-shadow: 0 0 13px var(--theme-color);
+    background: linear-gradient(90deg,var(--red),var(--gold),var(--green));
+    box-shadow: 0 0 13px rgba(245,200,75,.35);
     transition: width .3s,box-shadow .3s;
 }
 
@@ -448,7 +551,7 @@ h1 {
     justify-content: center;
     min-height: 42px;
     margin: 0 0 17px;
-    color: #f0f0f7;
+    color: #f0f5f0;
     font-size: .98rem;
     font-weight: 750;
     line-height: 1.35;
@@ -468,21 +571,16 @@ h1 {
     margin-top: auto;
     padding: 9px 12px;
 
-    border: 1px solid color-mix(
-        in srgb,
-        var(--theme-color) 35%,
-        transparent
-    );
-
+    border: 1px solid rgba(245,200,75,.35);
     border-radius: 8px;
 
-    background: color-mix(
-        in srgb,
-        var(--theme-color) 9%,
-        transparent
+    background: linear-gradient(
+        100deg,
+        rgba(220,48,56,.12),
+        rgba(22,128,68,.16)
     );
 
-    color: var(--theme-color);
+    color: #f5d778;
     text-decoration: none;
     font-size: .74rem;
     font-weight: 850;
@@ -497,17 +595,16 @@ h1 {
 }
 
 .btn:focus-visible {
-    outline: 2px solid var(--theme-color);
+    outline: 2px solid var(--gold);
     outline-offset: 4px;
 }
 
 /* Hover effects */
 
 @media (hover:hover) and (pointer:fine) {
-
     .card:not(.coming-soon):hover {
         transform: translateY(-7px) scale(1.025);
-        border-color: var(--theme-color);
+        border-color: var(--gold);
         box-shadow:
             0 20px 40px rgba(0,0,0,.5),
             0 0 25px var(--glow-color),
@@ -520,16 +617,17 @@ h1 {
 
     .card:not(.coming-soon):hover .game-graphic {
         width: 58px;
-        box-shadow: 0 0 20px var(--theme-color);
+        box-shadow: 0 0 20px var(--gold);
     }
 
     .card:not(.coming-soon):hover .btn {
         transform: scale(1.055);
-        background: var(--theme-color);
-        color: #08080e;
+        background: linear-gradient(100deg,#b9232d,#16733e);
+        border-color: var(--gold);
+        color: white;
         box-shadow:
-            0 0 15px var(--theme-color),
-            0 0 30px var(--glow-color);
+            0 0 15px rgba(245,200,75,.3),
+            0 0 30px rgba(22,128,68,.2);
     }
 }
 
@@ -541,7 +639,7 @@ h1 {
 }
 
 .card.coming-soon .btn {
-    color: #858598;
+    color: #a5afa7;
     border-color: rgba(255,255,255,.07);
     background: rgba(255,255,255,.025);
     cursor: default;
@@ -552,11 +650,11 @@ h1 {
 .no-results {
     grid-column: 1/-1;
     padding: 55px 20px;
-    color: #9292a5;
+    color: #a5b5a9;
     text-align: center;
     border: 1px dashed rgba(255,255,255,.13);
     border-radius: 15px;
-    background: rgba(20,20,32,.6);
+    background: rgba(12,30,18,.8);
 }
 
 .no-results strong {
@@ -571,10 +669,16 @@ h1 {
     .container {
         grid-template-columns: repeat(3,minmax(0,1fr));
     }
+
+    .background-tree {
+        opacity: .25;
+    }
 }
 
 @media(max-width:620px) {
-    body { padding: 65px 14px 220px; }
+    body {
+        padding: 27px 14px 40px;
+    }
 
     .container {
         grid-template-columns: repeat(2,minmax(0,1fr));
@@ -586,21 +690,24 @@ h1 {
         padding: 18px 11px 13px;
     }
 
-    .card h2 { font-size: .9rem; }
-
-    .christmas-tree {
-        transform: scale(.7);
-        transform-origin: bottom left;
+    .card h2 {
+        font-size: .9rem;
     }
 
-    .tree-right {
-        transform: scaleX(-1) scale(.7);
-        transform-origin: bottom right;
+    .background-tree {
+        display: none;
+    }
+
+    .bulb {
+        width: 8px;
+        height: 12px;
     }
 }
 
 @media(max-width:360px) {
-    .container { grid-template-columns: 1fr; }
+    .container {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Animations */
@@ -645,31 +752,41 @@ h1 {
 <!-- Christmas lights -->
 <div class="christmas-lights">
     <div class="light-wire"></div>
-    <span class="bulb"></span>
-    <span class="bulb"></span>
-    <span class="bulb"></span>
-    <span class="bulb"></span>
-    <span class="bulb"></span>
-    <span class="bulb"></span>
-    <span class="bulb"></span>
-    <span class="bulb"></span>
-    <span class="bulb"></span>
-    <span class="bulb"></span>
-    <span class="bulb"></span>
-    <span class="bulb"></span>
+    <div class="bulbs">
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+    </div>
 </div>
 
-<!-- Christmas trees -->
-<div class="christmas-tree tree-left">
-    <div class="tree-star">★</div>
-    <div class="tree-body"></div>
-    <div class="tree-trunk"></div>
+<!-- Background trees -->
+<div class="background-tree left">
+    <span class="star">★</span>
+    <span class="layer one"></span>
+    <span class="layer two"></span>
+    <span class="layer three"></span>
+    <span class="trunk"></span>
 </div>
 
-<div class="christmas-tree tree-right">
-    <div class="tree-star">★</div>
-    <div class="tree-body"></div>
-    <div class="tree-trunk"></div>
+<div class="background-tree right">
+    <span class="star">★</span>
+    <span class="layer one"></span>
+    <span class="layer two"></span>
+    <span class="layer three"></span>
+    <span class="trunk"></span>
 </div>
 
 <header class="header-container">
@@ -698,31 +815,31 @@ h1 {
 "use strict";
 
 const games = [
-    {title:"Football Bros",folder:"game1/index.html",color:"#00f2fe",glow:"rgba(0,242,254,.25)",ready:true},
-    {title:"Retro Bowl",folder:"game2/index.html",color:"#f107a3",glow:"rgba(241,7,163,.25)",ready:true},
-    {title:"Basketball Bros",folder:"game3/index.html",color:"#ff6b00",glow:"rgba(255,107,0,.25)",ready:true},
-    {title:"Drive Mad",folder:"game4/index.html",color:"#22c55e",glow:"rgba(34,197,94,.25)",ready:true},
-    {title:"Tiny Fishing",folder:"game5/index.html",color:"#a855f7",glow:"rgba(168,85,247,.25)",ready:true},
-    {title:"Geometry Dash",folder:"game6/index.html",color:"#facc15",glow:"rgba(250,204,21,.25)",ready:true},
-    {title:"Eaglercraft",folder:"game7/index.html",color:"#10b981",glow:"rgba(16,185,129,.25)",ready:true},
-    {title:"Retro Bowl College",folder:"game8/index.html",color:"#ff69b4",glow:"rgba(255,105,180,.25)",ready:true},
-    {title:"Baseball Bros",folder:"game9/index.html",color:"#ef4444",glow:"rgba(239,68,68,.25)",ready:true},
-    {title:"Gunspin",folder:"game10/index.html",color:"#38bdf8",glow:"rgba(56,189,248,.25)",ready:true},
-    {title:"BuildNow.gg",folder:"game11/index.html",color:"#f97316",glow:"rgba(249,115,22,.25)",ready:true},
-    {title:"Ragdoll Archers",folder:"game12/index.html",color:"#8b5cf6",glow:"rgba(139,92,246,.25)",ready:true},
-    {title:"Escape Road 3",folder:"game13/index.html",color:"#ec4899",glow:"rgba(236,72,153,.25)",ready:true},
-    {title:"Moto x3m",folder:"game14/index.html",color:"#14b8a6",glow:"rgba(20,184,166,.25)",ready:true},
-    {title:"Mr Mine",folder:"game15/index.html",color:"#eab308",glow:"rgba(234,179,8,.25)",ready:true},
-    {title:"Slot 16",folder:"game16/index.html",color:"#6366f1",glow:"rgba(99,102,241,.25)",ready:false},
-    {title:"Slot 17",folder:"game17/index.html",color:"#f43f5e",glow:"rgba(244,63,94,.25)",ready:false},
-    {title:"Slot 18",folder:"game18/index.html",color:"#06b6d4",glow:"rgba(6,182,212,.25)",ready:false},
-    {title:"Slot 19",folder:"game19/index.html",color:"#84cc16",glow:"rgba(132,204,22,.25)",ready:false},
-    {title:"Slot 20",folder:"game20/index.html",color:"#d946ef",glow:"rgba(217,70,239,.25)",ready:false},
-    {title:"Slot 21",folder:"game21/index.html",color:"#fb923c",glow:"rgba(251,146,60,.25)",ready:false},
-    {title:"Slot 22",folder:"game22/index.html",color:"#818cf8",glow:"rgba(129,140,248,.25)",ready:false},
-    {title:"Slot 23",folder:"game23/index.html",color:"#2dd4bf",glow:"rgba(45,212,191,.25)",ready:false},
-    {title:"Slot 24",folder:"game24/index.html",color:"#f472b6",glow:"rgba(244,114,182,.25)",ready:false},
-    {title:"Slot 25",folder:"game25/index.html",color:"#a3e635",glow:"rgba(163,230,53,.25)",ready:false}
+    {title:"Football Bros",folder:"game1/index.html",ready:true},
+    {title:"Retro Bowl",folder:"game2/index.html",ready:true},
+    {title:"Basketball Bros",folder:"game3/index.html",ready:true},
+    {title:"Drive Mad",folder:"game4/index.html",ready:true},
+    {title:"Tiny Fishing",folder:"game5/index.html",ready:true},
+    {title:"Geometry Dash",folder:"game6/index.html",ready:true},
+    {title:"Eaglercraft",folder:"game7/index.html",ready:true},
+    {title:"Retro Bowl College",folder:"game8/index.html",ready:true},
+    {title:"Baseball Bros",folder:"game9/index.html",ready:true},
+    {title:"Gunspin",folder:"game10/index.html",ready:true},
+    {title:"BuildNow.gg",folder:"game11/index.html",ready:true},
+    {title:"Ragdoll Archers",folder:"game12/index.html",ready:true},
+    {title:"Escape Road 3",folder:"game13/index.html",ready:true},
+    {title:"Moto x3m",folder:"game14/index.html",ready:true},
+    {title:"Mr Mine",folder:"game15/index.html",ready:true},
+    {title:"Slot 16",folder:"game16/index.html",ready:false},
+    {title:"Slot 17",folder:"game17/index.html",ready:false},
+    {title:"Slot 18",folder:"game18/index.html",ready:false},
+    {title:"Slot 19",folder:"game19/index.html",ready:false},
+    {title:"Slot 20",folder:"game20/index.html",ready:false},
+    {title:"Slot 21",folder:"game21/index.html",ready:false},
+    {title:"Slot 22",folder:"game22/index.html",ready:false},
+    {title:"Slot 23",folder:"game23/index.html",ready:false},
+    {title:"Slot 24",folder:"game24/index.html",ready:false},
+    {title:"Slot 25",folder:"game25/index.html",ready:false}
 ];
 
 const grid = document.getElementById("gameGrid");
@@ -735,8 +852,18 @@ function createCard(game,index) {
     const card = document.createElement("article");
 
     card.className = "card" + (game.ready ? "" : " coming-soon");
-    card.style.setProperty("--theme-color",game.color);
-    card.style.setProperty("--glow-color",game.glow);
+
+    const christmasColors = [
+        {color:"#dc3038",glow:"rgba(220,48,56,.18)"},
+        {color:"#168044",glow:"rgba(22,128,68,.18)"},
+        {color:"#f5c84b",glow:"rgba(245,200,75,.16)"},
+        {color:"#f8fafc",glow:"rgba(248,250,252,.12)"}
+    ];
+
+    const christmas = christmasColors[index % christmasColors.length];
+
+    card.style.setProperty("--theme-color",christmas.color);
+    card.style.setProperty("--glow-color",christmas.glow);
     card.style.setProperty("--i",index);
 
     const graphic = document.createElement("div");
@@ -754,7 +881,18 @@ function createCard(game,index) {
         button.setAttribute("aria-label","Play " + game.title);
     }
 
-    card.append(graphic,title,button);
+    const tree = document.createElement("div");
+    tree.className = "card-tree";
+    tree.innerHTML = `
+        <span class="tree-star">★</span>
+        <span class="tree-layer tree-top"></span>
+        <span class="tree-layer tree-middle"></span>
+        <span class="tree-layer tree-bottom"></span>
+        <span class="tree-trunk"></span>
+        <span class="tree-lights"></span>
+    `;
+
+    card.append(tree,graphic,title,button);
 
     return card;
 }
