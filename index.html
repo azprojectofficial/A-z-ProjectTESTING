@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07150d">
+<meta name="theme-color" content="#090909">
 <title>A-Z Project</title>
 
 <style>
@@ -13,10 +13,10 @@
 }
 
 :root {
-    --green: #1d9b59;
-    --dark-green: #07150d;
-    --red: #c93636;
-    --gold: #d9bd68;
+    --red: #bd3434;
+    --red-light: #e05252;
+    --gold: #c9ad62;
+    --bg: #090909;
 }
 
 html {
@@ -33,9 +33,9 @@ body {
     color: white;
     font-family: system-ui, sans-serif;
     background:
-        radial-gradient(ellipse at 15% 20%, rgba(20,100,55,.22), transparent 45%),
-        radial-gradient(ellipse at 85% 75%, rgba(130,25,25,.13), transparent 45%),
-        #07150d;
+        radial-gradient(ellipse at 15% 15%, rgba(100,25,25,.12), transparent 45%),
+        radial-gradient(ellipse at 85% 75%, rgba(130,100,40,.07), transparent 45%),
+        #090909;
 }
 
 /* Background grid */
@@ -46,7 +46,7 @@ body::before {
     inset: 0;
     z-index: -2;
     pointer-events: none;
-    opacity: .2;
+    opacity: .17;
     background-image:
         linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
@@ -80,7 +80,7 @@ body::before {
 }
 
 .snowfall::after {
-    opacity: .45;
+    opacity: .4;
     transform: scale(1.5);
     animation-duration: 25s;
     animation-delay: -10s;
@@ -112,7 +112,7 @@ body::before {
     top: 8px;
     width: 100%;
     height: 20px;
-    border-top: 2px solid #263e2d;
+    border-top: 2px solid #292929;
     border-radius: 50%;
 }
 
@@ -133,7 +133,7 @@ body::before {
 }
 
 .bulb:nth-child(3n + 1) {
-    background: #36b86a;
+    background: #d9bd68;
     animation-delay: 1s;
 }
 
@@ -150,7 +150,7 @@ body::before {
     z-index: -1;
     width: 145px;
     height: 210px;
-    opacity: .35;
+    opacity: .22;
     pointer-events: none;
 }
 
@@ -172,7 +172,7 @@ body::before {
     transform: translateX(-50%);
     border-left: 70px solid transparent;
     border-right: 70px solid transparent;
-    border-bottom: 190px solid #124c2d;
+    border-bottom: 190px solid #173522;
 }
 
 .tree-shape::before {
@@ -182,7 +182,7 @@ body::before {
     top: 48px;
     border-left: 55px solid transparent;
     border-right: 55px solid transparent;
-    border-bottom: 145px solid #176239;
+    border-bottom: 145px solid #20452c;
 }
 
 .tree-shape::after {
@@ -192,7 +192,7 @@ body::before {
     top: 100px;
     border-left: 38px solid transparent;
     border-right: 38px solid transparent;
-    border-bottom: 95px solid #1c7544;
+    border-bottom: 95px solid #285435;
 }
 
 .tree-trunk {
@@ -201,7 +201,7 @@ body::before {
     left: 62px;
     width: 20px;
     height: 35px;
-    background: #63432c;
+    background: #493528;
 }
 
 /* Header */
@@ -223,17 +223,16 @@ h1 {
     background: linear-gradient(
         100deg,
         #fff 10%,
-        #55c878 35%,
-        #e9d078 55%,
-        #d84b4b 75%,
-        #fff 95%
+        #e05252 38%,
+        #d9bd68 60%,
+        #fff 90%
     );
     background-size: 200% auto;
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
     animation: titleShine 8s linear infinite;
-    filter: drop-shadow(0 0 15px rgba(40,150,75,.2));
+    filter: drop-shadow(0 0 15px rgba(180,40,40,.18));
 }
 
 @keyframes titleShine {
@@ -257,13 +256,13 @@ h1 {
     text-align: center;
     border: 1px solid rgba(255,255,255,.1);
     border-radius: 12px;
-    background: rgba(10,35,20,.8);
-    box-shadow: 0 8px 25px rgba(0,0,0,.2);
+    background: rgba(19,19,19,.9);
+    box-shadow: 0 8px 25px rgba(0,0,0,.25);
 }
 
 .countdown h2 {
     margin: 0 0 7px;
-    color: #d9bd68;
+    color: var(--gold);
     font-size: .76rem;
     font-weight: 850;
     letter-spacing: .13em;
@@ -271,19 +270,15 @@ h1 {
 
 .countdown p {
     margin: 0;
-    color: #f0f2e9;
+    color: #f0f0f0;
     font-size: 1.15rem;
     font-weight: 750;
     font-variant-numeric: tabular-nums;
 }
 
 .update-countdown {
-    border-color: rgba(217,189,104,.3);
-    background: rgba(22,35,23,.85);
-}
-
-.update-countdown h2 {
-    color: #e4d49a;
+    border-color: rgba(201,173,98,.3);
+    background: rgba(20,20,20,.95);
 }
 
 /* Controls */
@@ -313,7 +308,7 @@ h1 {
     top: 50%;
     transform: translateY(-53%);
     font-size: 23px;
-    color: #9bb5a1;
+    color: #999;
 }
 
 .search-input,
@@ -321,7 +316,7 @@ h1 {
     min-height: 46px;
     border: 1px solid rgba(255,255,255,.12);
     border-radius: 10px;
-    background: rgba(12,35,21,.9);
+    background: rgba(20,20,20,.95);
     color: white;
     font: inherit;
     outline: none;
@@ -334,12 +329,12 @@ h1 {
 }
 
 .search-input::placeholder {
-    color: #8a9b8e;
+    color: #777;
 }
 
 .search-input:focus {
-    border-color: #36a765;
-    box-shadow: 0 0 18px rgba(54,167,101,.18);
+    border-color: var(--red);
+    box-shadow: 0 0 18px rgba(190,50,50,.16);
 }
 
 .sort-btn {
@@ -353,8 +348,8 @@ h1 {
 
 .sort-btn:hover,
 .sort-btn.active {
-    border-color: #d9bd68;
-    background: rgba(217,189,104,.1);
+    border-color: var(--gold);
+    background: rgba(201,173,98,.09);
 }
 
 /* Game grid */
@@ -384,13 +379,13 @@ h1 {
     overflow: hidden;
     isolation: isolate;
     text-align: center;
-    border: 1px solid rgba(100,180,120,.17);
+    border: 1px solid rgba(255,255,255,.09);
     border-radius: 15px;
     background:
-        radial-gradient(circle at 50% -20%, rgba(35,120,65,.2), transparent 75%),
-        linear-gradient(145deg, #14251a, #0a160e 75%);
+        radial-gradient(circle at 50% -20%, rgba(120,35,35,.12), transparent 75%),
+        linear-gradient(145deg, #1b1b1b, #101010 75%);
     box-shadow:
-        0 12px 30px rgba(0,0,0,.35),
+        0 12px 30px rgba(0,0,0,.4),
         inset 0 1px rgba(255,255,255,.035);
     transition:
         transform .3s cubic-bezier(.2,.8,.2,1),
@@ -437,8 +432,7 @@ h1 {
     height: 0;
     border-left: 11px solid transparent;
     border-right: 11px solid transparent;
-    border-bottom: 29px solid #23834a;
-    filter: drop-shadow(0 0 4px rgba(40,180,90,.25));
+    border-bottom: 29px solid #245333;
 }
 
 .mini-tree::after {
@@ -459,11 +453,11 @@ h1 {
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: #e6ca69;
+    background: var(--gold);
     box-shadow:
-        -5px 9px 0 #d94b4b,
-        5px 14px 0 #e6ca69,
-        0 0 5px #e6ca69;
+        -5px 9px 0 var(--red-light),
+        5px 14px 0 var(--gold),
+        0 0 5px var(--gold);
 }
 
 /* Card graphic */
@@ -473,8 +467,8 @@ h1 {
     height: 3px;
     margin-bottom: 16px;
     border-radius: 10px;
-    background: #35a765;
-    box-shadow: 0 0 13px rgba(53,167,101,.55);
+    background: var(--red);
+    box-shadow: 0 0 13px rgba(190,50,50,.4);
     transition: width .3s;
 }
 
@@ -484,7 +478,7 @@ h1 {
     justify-content: center;
     min-height: 42px;
     margin: 0 0 17px;
-    color: #f0f5f0;
+    color: #f0f0f0;
     font-size: .98rem;
     font-weight: 750;
     line-height: 1.35;
@@ -503,10 +497,10 @@ h1 {
     min-height: 36px;
     margin-top: auto;
     padding: 9px 12px;
-    border: 1px solid rgba(53,167,101,.4);
+    border: 1px solid rgba(190,50,50,.45);
     border-radius: 8px;
-    background: rgba(53,167,101,.1);
-    color: #70d695;
+    background: rgba(190,50,50,.1);
+    color: #e87979;
     text-decoration: none;
     font-size: .74rem;
     font-weight: 850;
@@ -520,7 +514,7 @@ h1 {
 }
 
 .btn:focus-visible {
-    outline: 2px solid #70d695;
+    outline: 2px solid var(--red-light);
     outline-offset: 4px;
 }
 
@@ -529,10 +523,10 @@ h1 {
 @media (hover:hover) and (pointer:fine) {
     .card:not(.coming-soon):hover {
         transform: translateY(-7px) scale(1.025);
-        border-color: rgba(70,190,110,.65);
+        border-color: rgba(190,50,50,.65);
         box-shadow:
             0 20px 40px rgba(0,0,0,.5),
-            0 0 24px rgba(35,150,75,.16);
+            0 0 24px rgba(180,35,35,.14);
     }
 
     .card:not(.coming-soon):hover::before {
@@ -545,10 +539,10 @@ h1 {
 
     .card:not(.coming-soon):hover .btn {
         transform: scale(1.055);
-        background: linear-gradient(100deg, #23884a, #b52e35);
-        border-color: #d9bd68;
+        background: var(--red);
+        border-color: var(--gold);
         color: white;
-        box-shadow: 0 0 17px rgba(50,160,85,.3);
+        box-shadow: 0 0 17px rgba(190,50,50,.3);
     }
 }
 
@@ -560,7 +554,7 @@ h1 {
 }
 
 .card.coming-soon .btn {
-    color: #a1a99f;
+    color: #999;
     border-color: rgba(255,255,255,.08);
     background: rgba(255,255,255,.025);
     cursor: default;
@@ -571,11 +565,11 @@ h1 {
 .no-results {
     grid-column: 1 / -1;
     padding: 55px 20px;
-    color: #a4b2a6;
+    color: #999;
     text-align: center;
     border: 1px dashed rgba(255,255,255,.13);
     border-radius: 15px;
-    background: rgba(10,30,18,.7);
+    background: rgba(20,20,20,.8);
 }
 
 .no-results strong {
@@ -690,8 +684,6 @@ h1 {
     <h1>A-Z Project</h1>
 </header>
 
-<!-- Countdown timers -->
-
 <section class="countdowns">
     <div class="countdown">
         <h2>CHRISTMAS</h2>
@@ -703,8 +695,6 @@ h1 {
         <p id="update-timer">Loading...</p>
     </div>
 </section>
-
-<!-- Search and sort -->
 
 <section class="controls">
     <div class="search-wrap">
@@ -860,8 +850,7 @@ sortBtn.addEventListener("click",() => {
 /* Countdown timers */
 
 function formatCountdown(target) {
-    const now = Date.now();
-    const distance = target - now;
+    const distance = target - Date.now();
 
     if(distance <= 0) {
         return null;
