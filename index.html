@@ -8,59 +8,49 @@
 <title>A-Z Project</title>
 
 <style>
-:root {
-    --bg: #07150d;
-    --green: #16834a;
-    --red: #d93434;
-    --gold: #e8c45e;
-    --white: #f4f5e9;
-}
-
 * {
     box-sizing: border-box;
 }
 
+:root {
+    --green: #1d9b59;
+    --dark-green: #07150d;
+    --red: #c93636;
+    --gold: #d9bd68;
+}
+
+html {
+    min-height: 100%;
+}
+
 body {
-    margin: 0;
+    position: relative;
+    isolation: isolate;
     min-height: 100vh;
-    padding: 65px 22px 55px;
+    margin: 0;
+    padding: 55px 22px 60px;
     overflow-x: hidden;
     color: white;
     font-family: system-ui, sans-serif;
-    background: var(--bg);
-    position: relative;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(20,100,55,.22), transparent 45%),
+        radial-gradient(ellipse at 85% 75%, rgba(130,25,25,.13), transparent 45%),
+        #07150d;
 }
 
-/* Background */
+/* Background grid */
 
 body::before {
-    content: "";
-    position: fixed;
-    inset: -20%;
-    z-index: -3;
-    pointer-events: none;
-    background:
-        radial-gradient(ellipse at 20% 20%,rgba(20,120,65,.2),transparent 42%),
-        radial-gradient(ellipse at 80% 70%,rgba(150,25,35,.15),transparent 42%),
-        radial-gradient(ellipse at 50% 100%,rgba(20,90,45,.18),transparent 45%);
-    animation: ambient 15s ease-in-out infinite alternate;
-}
-
-body::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -2;
     pointer-events: none;
+    opacity: .2;
     background-image:
-        linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
     background-size: 38px 38px;
-}
-
-@keyframes ambient {
-    from { transform: translate(-2%,0) scale(1); }
-    to { transform: translate(2%,-2%) scale(1.08); }
 }
 
 /* Snow */
@@ -79,28 +69,26 @@ body::after {
     position: absolute;
     inset: -100% 0 0;
     background-image:
-        radial-gradient(3px 3px at 40px 60px,white 50%,transparent 100%),
-        radial-gradient(2px 2px at 120px 150px,white 50%,transparent 100%),
-        radial-gradient(3px 3px at 220px 250px,white 50%,transparent 100%),
-        radial-gradient(2px 2px at 320px 80px,white 50%,transparent 100%),
-        radial-gradient(3px 3px at 420px 190px,white 50%,transparent 100%),
-        radial-gradient(2px 2px at 520px 300px,white 50%,transparent 100%);
-    background-size: 550px 350px;
-    animation: snowfall 18s linear infinite;
-    opacity: .65;
+        radial-gradient(3px 3px at 40px 60px, white 50%, transparent),
+        radial-gradient(2px 2px at 120px 160px, white 50%, transparent),
+        radial-gradient(3px 3px at 220px 90px, white 50%, transparent),
+        radial-gradient(2px 2px at 320px 230px, white 50%, transparent),
+        radial-gradient(2px 2px at 450px 120px, white 50%, transparent),
+        radial-gradient(3px 3px at 550px 270px, white 50%, transparent);
+    background-size: 600px 350px;
+    animation: snowfall 16s linear infinite;
 }
 
 .snowfall::after {
-    background-size: 350px 270px;
-    animation-duration: 27s;
+    opacity: .45;
+    transform: scale(1.5);
+    animation-duration: 25s;
     animation-delay: -10s;
-    opacity: .35;
-    transform: scale(1.3);
 }
 
 @keyframes snowfall {
-    from { transform: translateY(0); }
-    to { transform: translateY(100%); }
+    from { transform: translateY(-20%); }
+    to { transform: translateY(120%); }
 }
 
 /* Christmas lights */
@@ -110,203 +98,199 @@ body::after {
     top: 0;
     left: 0;
     width: 100%;
-    height: 43px;
+    height: 42px;
     display: flex;
     justify-content: space-around;
     align-items: flex-start;
-    padding: 0 12px;
-    z-index: 10;
+    z-index: 6;
     pointer-events: none;
 }
 
 .christmas-lights::before {
     content: "";
     position: absolute;
-    top: 5px;
-    left: -2%;
-    width: 104%;
+    top: 8px;
+    width: 100%;
     height: 20px;
-    border-top: 2px solid #263a2b;
+    border-top: 2px solid #263e2d;
     border-radius: 50%;
 }
 
 .bulb {
     position: relative;
-    width: 11px;
-    height: 15px;
+    width: 9px;
+    height: 14px;
     margin-top: 9px;
     border-radius: 50% 50% 45% 45%;
-    background: var(--bulb);
-    box-shadow: 0 0 10px var(--bulb),0 0 20px var(--bulb);
-    animation: twinkle 1.8s ease-in-out infinite alternate;
+    background: #e4c85c;
+    box-shadow: 0 0 10px currentColor;
+    animation: twinkle 2s infinite alternate;
 }
 
-.bulb::before {
-    content: "";
-    position: absolute;
-    top: -5px;
-    left: 4px;
-    width: 3px;
-    height: 5px;
-    background: #465347;
+.bulb:nth-child(3n) {
+    background: #d74444;
+    animation-delay: .5s;
 }
 
-.bulb:nth-child(2n) { animation-delay: .5s; }
-.bulb:nth-child(3n) { animation-delay: 1s; }
+.bulb:nth-child(3n + 1) {
+    background: #36b86a;
+    animation-delay: 1s;
+}
 
 @keyframes twinkle {
-    from { opacity: .55; }
-    to { opacity: 1; }
+    from { opacity: .55; filter: brightness(.8); }
+    to { opacity: 1; filter: brightness(1.5); }
 }
 
-/* Background trees */
+/* Background Christmas trees */
 
 .background-tree {
     position: fixed;
-    bottom: -25px;
-    width: 150px;
-    height: 220px;
+    bottom: -20px;
     z-index: -1;
-    opacity: .65;
+    width: 145px;
+    height: 210px;
+    opacity: .35;
     pointer-events: none;
 }
 
-.background-tree.left { left: 10px; }
-.background-tree.right { right: 10px; transform: scaleX(-1); }
-
-.tree-top,
-.tree-middle,
-.tree-bottom {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 48px solid transparent;
-    border-right: 48px solid transparent;
-    border-bottom: 80px solid #10522e;
+.background-tree.left {
+    left: 10px;
 }
 
-.tree-top { top: 0; border-left-width: 30px; border-right-width: 30px; border-bottom-width: 60px; }
-.tree-middle { top: 38px; border-left-width: 42px; border-right-width: 42px; }
-.tree-bottom { top: 85px; border-left-width: 55px; border-right-width: 55px; }
+.background-tree.right {
+    right: 10px;
+    transform: scaleX(-1);
+}
+
+.tree-shape {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform: translateX(-50%);
+    border-left: 70px solid transparent;
+    border-right: 70px solid transparent;
+    border-bottom: 190px solid #124c2d;
+}
+
+.tree-shape::before {
+    content: "";
+    position: absolute;
+    left: -55px;
+    top: 48px;
+    border-left: 55px solid transparent;
+    border-right: 55px solid transparent;
+    border-bottom: 145px solid #176239;
+}
+
+.tree-shape::after {
+    content: "";
+    position: absolute;
+    left: -38px;
+    top: 100px;
+    border-left: 38px solid transparent;
+    border-right: 38px solid transparent;
+    border-bottom: 95px solid #1c7544;
+}
 
 .tree-trunk {
     position: absolute;
-    top: 155px;
-    left: 68px;
-    width: 15px;
-    height: 35px;
-    background: #70462b;
-}
-
-.tree-star {
-    position: absolute;
-    top: -20px;
+    bottom: 0;
     left: 62px;
-    color: #f5d66b;
-    font-size: 25px;
-    text-shadow: 0 0 12px gold;
-}
-
-.tree-light {
-    position: absolute;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #e8c45e;
-    box-shadow: 0 0 8px currentColor;
-}
-
-.tree-light.one { top: 55px; left: 48px; color: #e8c45e; }
-.tree-light.two { top: 95px; left: 90px; color: #e33d3d; background: #e33d3d; }
-.tree-light.three { top: 125px; left: 48px; color: #e8c45e; }
-.tree-light.four { top: 145px; left: 105px; color: #e33d3d; background: #e33d3d; }
-
-@media(max-width:700px) {
-    .background-tree { opacity: .25; transform: scale(.7); }
-    .background-tree.right { transform: scaleX(-1) scale(.7); }
+    width: 20px;
+    height: 35px;
+    background: #63432c;
 }
 
 /* Header */
 
 .header-container {
+    position: relative;
+    z-index: 2;
     text-align: center;
-    margin: 0 auto 20px;
+    margin: 0 auto 25px;
     animation: fadeDown .7s ease both;
 }
 
 h1 {
     margin: 0;
-    font-size: clamp(2.6rem,7vw,4.3rem);
+    font-size: clamp(2.5rem, 7vw, 4.3rem);
     font-weight: 950;
     letter-spacing: .13em;
     text-transform: uppercase;
-    background: linear-gradient(100deg,#fff 10%,#e84a4a 35%,#e8c45e 60%,#35a96a 85%);
+    background: linear-gradient(
+        100deg,
+        #fff 10%,
+        #55c878 35%,
+        #e9d078 55%,
+        #d84b4b 75%,
+        #fff 95%
+    );
     background-size: 200% auto;
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
-    animation: titleShine 7s linear infinite;
-    filter: drop-shadow(0 0 18px rgba(40,160,80,.25));
+    animation: titleShine 8s linear infinite;
+    filter: drop-shadow(0 0 15px rgba(40,150,75,.2));
 }
 
 @keyframes titleShine {
     to { background-position: 200% center; }
 }
 
-/* Christmas countdown */
+/* Countdown cards */
 
-.christmas-countdown {
-    width: fit-content;
-    max-width: 100%;
-    margin: 22px auto 32px;
-    padding: 18px 28px;
-    text-align: center;
-    background: linear-gradient(145deg,#123d27,#091b11);
-    border: 1px solid rgba(232,196,94,.65);
-    border-radius: 16px;
-    box-shadow: 0 0 25px rgba(20,120,65,.2);
-}
-
-.countdown-heading {
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 850;
-    letter-spacing: 4px;
-    margin-bottom: 13px;
-}
-
-.countdown-timer {
+.countdowns {
     display: flex;
     justify-content: center;
-    gap: 22px;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 auto 32px;
 }
 
-.countdown-unit {
-    display: flex;
-    flex-direction: column;
-    min-width: 48px;
+.countdown {
+    min-width: 230px;
+    padding: 13px 20px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px;
+    background: rgba(10,35,20,.8);
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
 }
 
-.countdown-unit span {
-    color: var(--white);
-    font-size: 30px;
+.countdown h2 {
+    margin: 0 0 7px;
+    color: #d9bd68;
+    font-size: .76rem;
     font-weight: 850;
+    letter-spacing: .13em;
+}
+
+.countdown p {
+    margin: 0;
+    color: #f0f2e9;
+    font-size: 1.15rem;
+    font-weight: 750;
     font-variant-numeric: tabular-nums;
 }
 
-.countdown-unit small {
-    color: var(--gold);
-    font-size: 9px;
-    font-weight: 750;
-    letter-spacing: 1.5px;
-    margin-top: 4px;
+.update-countdown {
+    border-color: rgba(217,189,104,.3);
+    background: rgba(22,35,23,.85);
+}
+
+.update-countdown h2 {
+    color: #e4d49a;
 }
 
 /* Controls */
 
 .controls {
+    position: relative;
+    z-index: 2;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -329,15 +313,15 @@ h1 {
     top: 50%;
     transform: translateY(-53%);
     font-size: 23px;
-    color: #a4b7a8;
+    color: #9bb5a1;
 }
 
 .search-input,
 .sort-btn {
     min-height: 46px;
-    border: 1px solid rgba(100,170,115,.2);
+    border: 1px solid rgba(255,255,255,.12);
     border-radius: 10px;
-    background: rgba(10,35,20,.9);
+    background: rgba(12,35,21,.9);
     color: white;
     font: inherit;
     outline: none;
@@ -349,11 +333,13 @@ h1 {
     padding: 11px 15px 11px 43px;
 }
 
-.search-input::placeholder { color: #829486; }
+.search-input::placeholder {
+    color: #8a9b8e;
+}
 
 .search-input:focus {
-    border-color: var(--gold);
-    box-shadow: 0 0 20px rgba(232,196,94,.12);
+    border-color: #36a765;
+    box-shadow: 0 0 18px rgba(54,167,101,.18);
 }
 
 .sort-btn {
@@ -367,23 +353,24 @@ h1 {
 
 .sort-btn:hover,
 .sort-btn.active {
-    border-color: var(--gold);
-    background: rgba(232,196,94,.1);
-    box-shadow: 0 0 18px rgba(232,196,94,.13);
+    border-color: #d9bd68;
+    background: rgba(217,189,104,.1);
 }
 
 /* Game grid */
 
 .container {
+    position: relative;
+    z-index: 2;
     display: grid;
-    grid-template-columns: repeat(4,minmax(0,1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 17px;
     width: 100%;
     max-width: 1140px;
     margin: auto;
 }
 
-/* Cards */
+/* Game cards */
 
 .card {
     position: relative;
@@ -397,15 +384,20 @@ h1 {
     overflow: hidden;
     isolation: isolate;
     text-align: center;
-    border: 1px solid rgba(90,160,100,.18);
+    border: 1px solid rgba(100,180,120,.17);
     border-radius: 15px;
     background:
-        radial-gradient(circle at 50% -20%,rgba(25,120,60,.2),transparent 75%),
-        linear-gradient(145deg,#142a1c,#0a180f 75%);
-    box-shadow: 0 12px 30px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.035);
-    transition: transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;
+        radial-gradient(circle at 50% -20%, rgba(35,120,65,.2), transparent 75%),
+        linear-gradient(145deg, #14251a, #0a160e 75%);
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.35),
+        inset 0 1px rgba(255,255,255,.035);
+    transition:
+        transform .3s cubic-bezier(.2,.8,.2,1),
+        border-color .3s,
+        box-shadow .3s;
     animation: cardAppear .5s both;
-    animation-delay: calc(var(--i,0) * 25ms);
+    animation-delay: calc(var(--i,0) * 20ms);
 }
 
 /* Card shine */
@@ -416,89 +408,74 @@ h1 {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(115deg,transparent 25%,rgba(255,255,255,.045) 48%,transparent 70%);
+    background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(255,255,255,.045) 48%,
+        transparent 70%
+    );
     transform: translateX(-120%);
     transition: transform .7s ease;
 }
 
-.card::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 15%;
-    width: 70%;
-    height: 2px;
-    opacity: .7;
-    background: linear-gradient(90deg,transparent,#d93434,#e8c45e,#16834a,transparent);
-}
-
-/* Little Christmas tree on each card */
+/* Small Christmas tree */
 
 .mini-tree {
     position: absolute;
     top: 12px;
     right: 13px;
-    width: 35px;
-    height: 45px;
-    z-index: 1;
+    width: 25px;
+    height: 35px;
 }
 
-.mini-tree .star {
+.mini-tree::before {
+    content: "";
     position: absolute;
-    top: -7px;
-    left: 12px;
-    color: #f5d66b;
-    font-size: 12px;
-    text-shadow: 0 0 7px gold;
-}
-
-.mini-tree .layer {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 2px;
+    top: 0;
     width: 0;
     height: 0;
-    border-left: 15px solid transparent;
-    border-right: 15px solid transparent;
-    border-bottom: 21px solid #16834a;
+    border-left: 11px solid transparent;
+    border-right: 11px solid transparent;
+    border-bottom: 29px solid #23834a;
+    filter: drop-shadow(0 0 4px rgba(40,180,90,.25));
 }
 
-.mini-tree .layer.one { top: 3px; border-left-width: 10px; border-right-width: 10px; border-bottom-width: 16px; }
-.mini-tree .layer.two { top: 12px; border-bottom-color: #116638; }
-.mini-tree .layer.three { top: 22px; border-left-width: 18px; border-right-width: 18px; border-bottom-width: 22px; border-bottom-color: #0e542e; }
-
-.mini-tree .trunk {
+.mini-tree::after {
+    content: "";
     position: absolute;
-    top: 42px;
-    left: 15px;
-    width: 6px;
-    height: 6px;
-    background: #87552f;
+    left: 10px;
+    bottom: 0;
+    width: 5px;
+    height: 8px;
+    background: #79502d;
 }
 
-.mini-tree .light {
+.mini-tree span {
     position: absolute;
+    z-index: 2;
+    top: 8px;
+    left: 11px;
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: #e8c45e;
-    box-shadow: 0 0 5px #e8c45e;
+    background: #e6ca69;
+    box-shadow:
+        -5px 9px 0 #d94b4b,
+        5px 14px 0 #e6ca69,
+        0 0 5px #e6ca69;
 }
 
-.mini-tree .light.one { top: 17px; left: 9px; }
-.mini-tree .light.two { top: 28px; left: 22px; background: #e33d3d; box-shadow: 0 0 5px #e33d3d; }
-.mini-tree .light.three { top: 35px; left: 9px; }
-
-/* Accent */
+/* Card graphic */
 
 .game-graphic {
-    width: 36px;
+    width: 38px;
     height: 3px;
     margin-bottom: 16px;
     border-radius: 10px;
-    background: linear-gradient(90deg,#d93434,#e8c45e,#16834a);
-    box-shadow: 0 0 13px rgba(232,196,94,.4);
-    transition: width .3s,box-shadow .3s;
+    background: #35a765;
+    box-shadow: 0 0 13px rgba(53,167,101,.55);
+    transition: width .3s;
 }
 
 .card h2 {
@@ -506,9 +483,8 @@ h1 {
     align-items: center;
     justify-content: center;
     min-height: 42px;
-    max-width: 85%;
     margin: 0 0 17px;
-    color: #f0f3e9;
+    color: #f0f5f0;
     font-size: .98rem;
     font-weight: 750;
     line-height: 1.35;
@@ -527,30 +503,36 @@ h1 {
     min-height: 36px;
     margin-top: auto;
     padding: 9px 12px;
-    border: 1px solid rgba(232,196,94,.4);
+    border: 1px solid rgba(53,167,101,.4);
     border-radius: 8px;
-    background: linear-gradient(100deg,rgba(22,131,74,.2),rgba(217,52,52,.13));
-    color: #e8c45e;
+    background: rgba(53,167,101,.1);
+    color: #70d695;
     text-decoration: none;
     font-size: .74rem;
     font-weight: 850;
     letter-spacing: .08em;
     text-transform: uppercase;
-    transition: transform .25s,background .25s,color .25s,box-shadow .25s;
+    transition:
+        transform .25s,
+        background .25s,
+        color .25s,
+        box-shadow .25s;
 }
 
 .btn:focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid #70d695;
     outline-offset: 4px;
 }
 
-/* Hover */
+/* Hover effects */
 
 @media (hover:hover) and (pointer:fine) {
     .card:not(.coming-soon):hover {
         transform: translateY(-7px) scale(1.025);
-        border-color: #d5b65a;
-        box-shadow: 0 20px 40px rgba(0,0,0,.5),0 0 25px rgba(22,131,74,.2);
+        border-color: rgba(70,190,110,.65);
+        box-shadow:
+            0 20px 40px rgba(0,0,0,.5),
+            0 0 24px rgba(35,150,75,.16);
     }
 
     .card:not(.coming-soon):hover::before {
@@ -559,15 +541,14 @@ h1 {
 
     .card:not(.coming-soon):hover .game-graphic {
         width: 58px;
-        box-shadow: 0 0 20px rgba(232,196,94,.5);
     }
 
     .card:not(.coming-soon):hover .btn {
         transform: scale(1.055);
-        background: linear-gradient(100deg,#16834a,#d93434);
+        background: linear-gradient(100deg, #23884a, #b52e35);
+        border-color: #d9bd68;
         color: white;
-        border-color: #e8c45e;
-        box-shadow: 0 0 15px rgba(22,131,74,.5),0 0 25px rgba(217,52,52,.2);
+        box-shadow: 0 0 17px rgba(50,160,85,.3);
     }
 }
 
@@ -579,7 +560,7 @@ h1 {
 }
 
 .card.coming-soon .btn {
-    color: #a4a995;
+    color: #a1a99f;
     border-color: rgba(255,255,255,.08);
     background: rgba(255,255,255,.025);
     cursor: default;
@@ -588,13 +569,13 @@ h1 {
 /* Empty search */
 
 .no-results {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
     padding: 55px 20px;
-    color: #a4b7a8;
+    color: #a4b2a6;
     text-align: center;
     border: 1px dashed rgba(255,255,255,.13);
     border-radius: 15px;
-    background: rgba(10,35,20,.6);
+    background: rgba(10,30,18,.7);
 }
 
 .no-results strong {
@@ -606,14 +587,18 @@ h1 {
 /* Responsive */
 
 @media(max-width:900px) {
-    .container { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .container {
+        grid-template-columns: repeat(3, minmax(0,1fr));
+    }
 }
 
 @media(max-width:620px) {
-    body { padding: 55px 14px 40px; }
+    body {
+        padding: 55px 14px 40px;
+    }
 
     .container {
-        grid-template-columns: repeat(2,minmax(0,1fr));
+        grid-template-columns: repeat(2, minmax(0,1fr));
         gap: 12px;
     }
 
@@ -622,35 +607,49 @@ h1 {
         padding: 18px 11px 13px;
     }
 
-    .card h2 { font-size: .9rem; }
+    .card h2 {
+        font-size: .9rem;
+    }
 
-    .christmas-countdown { padding: 15px 16px; }
-    .countdown-timer { gap: 12px; }
-    .countdown-unit { min-width: 42px; }
-    .countdown-unit span { font-size: 24px; }
+    .countdown {
+        width: 100%;
+        max-width: 330px;
+    }
 }
 
 @media(max-width:360px) {
-    .container { grid-template-columns: 1fr; }
-}
-
-/* Animations */
-
-@keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-15px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes cardAppear {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
+    .container {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media(prefers-reduced-motion:reduce) {
-    *,*::before,*::after {
+    *, *::before, *::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 </style>
@@ -660,72 +659,52 @@ h1 {
 
 <div class="snowfall"></div>
 
-<div class="christmas-lights">
-    <span class="bulb" style="--bulb:#e33d3d"></span>
-    <span class="bulb" style="--bulb:#e8c45e"></span>
-    <span class="bulb" style="--bulb:#28a85d"></span>
-    <span class="bulb" style="--bulb:#e33d3d"></span>
-    <span class="bulb" style="--bulb:#f5f5e9"></span>
-    <span class="bulb" style="--bulb:#28a85d"></span>
-    <span class="bulb" style="--bulb:#e8c45e"></span>
-    <span class="bulb" style="--bulb:#e33d3d"></span>
-    <span class="bulb" style="--bulb:#28a85d"></span>
-    <span class="bulb" style="--bulb:#f5f5e9"></span>
-    <span class="bulb" style="--bulb:#e8c45e"></span>
-    <span class="bulb" style="--bulb:#e33d3d"></span>
-    <span class="bulb" style="--bulb:#28a85d"></span>
-    <span class="bulb" style="--bulb:#e8c45e"></span>
+<div class="christmas-lights" aria-hidden="true">
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
 </div>
 
-<div class="background-tree left">
-    <div class="tree-star">★</div>
-    <div class="tree-top"></div>
-    <div class="tree-middle"></div>
-    <div class="tree-bottom"></div>
+<div class="background-tree left" aria-hidden="true">
+    <div class="tree-shape"></div>
     <div class="tree-trunk"></div>
-    <span class="tree-light one"></span>
-    <span class="tree-light two"></span>
-    <span class="tree-light three"></span>
-    <span class="tree-light four"></span>
 </div>
 
-<div class="background-tree right">
-    <div class="tree-star">★</div>
-    <div class="tree-top"></div>
-    <div class="tree-middle"></div>
-    <div class="tree-bottom"></div>
+<div class="background-tree right" aria-hidden="true">
+    <div class="tree-shape"></div>
     <div class="tree-trunk"></div>
-    <span class="tree-light one"></span>
-    <span class="tree-light two"></span>
-    <span class="tree-light three"></span>
-    <span class="tree-light four"></span>
 </div>
 
 <header class="header-container">
     <h1>A-Z Project</h1>
-
-    <div class="christmas-countdown">
-        <div class="countdown-heading">CHRISTMAS COUNTDOWN</div>
-        <div class="countdown-timer">
-            <div class="countdown-unit">
-                <span id="countdown-days">00</span>
-                <small>DAYS</small>
-            </div>
-            <div class="countdown-unit">
-                <span id="countdown-hours">00</span>
-                <small>HOURS</small>
-            </div>
-            <div class="countdown-unit">
-                <span id="countdown-minutes">00</span>
-                <small>MINUTES</small>
-            </div>
-            <div class="countdown-unit">
-                <span id="countdown-seconds">00</span>
-                <small>SECONDS</small>
-            </div>
-        </div>
-    </div>
 </header>
+
+<!-- Countdown timers -->
+
+<section class="countdowns">
+    <div class="countdown">
+        <h2>CHRISTMAS</h2>
+        <p id="christmas-timer">Loading...</p>
+    </div>
+
+    <div class="countdown update-countdown">
+        <h2>DECEMBER 28 UPDATE</h2>
+        <p id="update-timer">Loading...</p>
+    </div>
+</section>
+
+<!-- Search and sort -->
 
 <section class="controls">
     <div class="search-wrap">
@@ -735,6 +714,7 @@ h1 {
             class="search-input"
             placeholder="Search games..."
             aria-label="Search games"
+            autocomplete="off"
         >
     </div>
 
@@ -748,44 +728,7 @@ h1 {
 <script>
 "use strict";
 
-/* Christmas countdown */
-
-function updateChristmasCountdown() {
-    const christmas = new Date(2026, 11, 25, 0, 0, 0).getTime();
-    const now = Date.now();
-    const difference = christmas - now;
-
-    const countdown = document.querySelector(".christmas-countdown");
-
-    if (difference <= 0) {
-        countdown.innerHTML =
-            '<div class="countdown-heading">MERRY CHRISTMAS!</div>';
-        return;
-    }
-
-    const days = Math.floor(difference / 86400000);
-    const hours = Math.floor((difference / 3600000) % 24);
-    const minutes = Math.floor((difference / 60000) % 60);
-    const seconds = Math.floor((difference / 1000) % 60);
-
-    document.getElementById("countdown-days").textContent =
-        String(days).padStart(2,"0");
-
-    document.getElementById("countdown-hours").textContent =
-        String(hours).padStart(2,"0");
-
-    document.getElementById("countdown-minutes").textContent =
-        String(minutes).padStart(2,"0");
-
-    document.getElementById("countdown-seconds").textContent =
-        String(seconds).padStart(2,"0");
-}
-
-updateChristmasCountdown();
-setInterval(updateChristmasCountdown,1000);
-
-
-/* Games */
+/* Game list */
 
 const games = [
     {title:"Football Bros",folder:"game1/index.html",ready:true},
@@ -821,6 +764,8 @@ const sortBtn = document.getElementById("sortBtn");
 
 let sorted = false;
 
+/* Create game cards */
+
 function createCard(game,index) {
     const card = document.createElement("article");
 
@@ -829,16 +774,7 @@ function createCard(game,index) {
 
     const tree = document.createElement("div");
     tree.className = "mini-tree";
-    tree.innerHTML = `
-        <span class="star">★</span>
-        <span class="layer one"></span>
-        <span class="layer two"></span>
-        <span class="layer three"></span>
-        <span class="trunk"></span>
-        <span class="light one"></span>
-        <span class="light two"></span>
-        <span class="light three"></span>
-    `;
+    tree.innerHTML = "<span></span>";
 
     const graphic = document.createElement("div");
     graphic.className = "game-graphic";
@@ -860,12 +796,16 @@ function createCard(game,index) {
     return card;
 }
 
+/* Render games */
+
 function renderGames() {
     let list = [...games];
 
     if(sorted) {
         list.sort((a,b) => {
-            if(a.ready !== b.ready) return a.ready ? -1 : 1;
+            if(a.ready !== b.ready) {
+                return a.ready ? -1 : 1;
+            }
             return a.title.localeCompare(b.title);
         });
     }
@@ -899,7 +839,11 @@ function renderGames() {
     grid.append(fragment);
 }
 
+/* Search */
+
 search.addEventListener("input",renderGames);
+
+/* Sort */
 
 sortBtn.addEventListener("click",() => {
     sorted = !sorted;
@@ -912,6 +856,43 @@ sortBtn.addEventListener("click",() => {
 
     renderGames();
 });
+
+/* Countdown timers */
+
+function formatCountdown(target) {
+    const now = Date.now();
+    const distance = target - now;
+
+    if(distance <= 0) {
+        return null;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+
+const christmasDate = new Date(2026, 11, 25, 0, 0, 0).getTime();
+const updateDate = new Date(2026, 11, 28, 0, 0, 0).getTime();
+
+function updateCountdowns() {
+    const christmas = formatCountdown(christmasDate);
+    const update = formatCountdown(updateDate);
+
+    document.getElementById("christmas-timer").textContent =
+        christmas || "Merry Christmas!";
+
+    document.getElementById("update-timer").textContent =
+        update || "Update day!";
+}
+
+updateCountdowns();
+setInterval(updateCountdowns,1000);
+
+/* Initial render */
 
 renderGames();
 </script>
