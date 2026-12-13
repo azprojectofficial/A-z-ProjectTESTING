@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,6 +25,9 @@ body {
     font-family: system-ui, sans-serif;
     background: var(--bg);
     position: relative;
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+    --mouse-color: 99, 102, 241;
 }
 
 /* Ambient background */
@@ -52,6 +56,26 @@ body::after {
         linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
     background-size: 38px 38px;
     mask-image: linear-gradient(to bottom,black,transparent 90%);
+}
+
+/* Dynamic cursor glow */
+
+.cursor-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+        circle 280px at var(--mouse-x) var(--mouse-y),
+        rgba(var(--mouse-color), .25),
+        transparent 75%
+    );
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+
+body.cursor-active .cursor-glow {
+    opacity: 1;
 }
 
 @keyframes ambient {
@@ -448,6 +472,8 @@ h1 {
 
 <body>
 
+<div class="cursor-glow"></div>
+
 <header class="header-container">
     <h1>A-Z Project</h1>
 </header>
@@ -487,7 +513,6 @@ const games = [
     {title:"BuildNow.gg",folder:"game11/index.html",color:"#f97316",glow:"rgba(249,115,22,.25)",ready:true},
     {title:"Ragdoll Archers",folder:"game12/index.html",color:"#8b5cf6",glow:"rgba(139,92,246,.25)",ready:true},
     {title:"Escape Road 3",folder:"game13/index.html",color:"#ec4899",glow:"rgba(236,72,153,.25)",ready:true},
-
     {title:"Moto x3m",folder:"game14/index.html",color:"#14b8a6",glow:"rgba(20,184,166,.25)",ready:true},
     {title:"Mr Mine",folder:"game15/index.html",color:"#eab308",glow:"rgba(234,179,8,.25)",ready:true},
     {title:"Slot 16",folder:"game16/index.html",color:"#6366f1",glow:"rgba(99,102,241,.25)",ready:false},
@@ -587,6 +612,58 @@ sortBtn.addEventListener("click",() => {
     sortBtn.classList.toggle("active",sorted);
 
     renderGames();
+});
+
+/* Dynamic cursor color */
+
+const cursorGlow = document.querySelector(".cursor-glow");
+
+let mouseX = 0;
+let mouseY = 0;
+
+document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    let closest = null;
+    let closestDistance = Infinity;
+
+    document.querySelectorAll(".card").forEach(card => {
+        const rect = card.getBoundingClientRect();
+
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        const distance = Math.hypot(
+            mouseX - centerX,
+            mouseY - centerY
+        );
+
+        if(distance < closestDistance) {
+            closestDistance = distance;
+            closest = getComputedStyle(card)
+                .getPropertyValue("--theme-color").trim();
+        }
+    });
+
+    if(closest) {
+        const rgb = closest.match(/[a-f\d]{2}/gi)
+            .map(value => parseInt(value,16));
+
+        document.body.style.setProperty(
+            "--mouse-color",
+            rgb.join(", ")
+        );
+    }
+
+    document.body.style.setProperty("--mouse-x",mouseX + "px");
+    document.body.style.setProperty("--mouse-y",mouseY + "px");
+
+    document.body.classList.add("cursor-active");
+});
+
+document.addEventListener("mouseleave",() => {
+    document.body.classList.remove("cursor-active");
 });
 
 renderGames();
