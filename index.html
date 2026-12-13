@@ -4,12 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07070d">
+<meta name="theme-color" content="#07100c">
 <title>A-Z Project</title>
 
 <style>
 :root {
-    --bg: #07070d;
+    --bg: #070d0a;
 }
 
 * {
@@ -19,7 +19,7 @@
 body {
     margin: 0;
     min-height: 100vh;
-    padding: 35px 22px 55px;
+    padding: 65px 22px 75px;
     overflow-x: hidden;
     color: white;
     font-family: system-ui, sans-serif;
@@ -27,7 +27,7 @@ body {
     position: relative;
 }
 
-/* Ambient background */
+/* Christmas ambient background */
 
 body::before {
     content: "";
@@ -36,9 +36,9 @@ body::before {
     z-index: -2;
     pointer-events: none;
     background:
-        radial-gradient(ellipse at 20% 20%,rgba(95,55,180,.17),transparent 40%),
-        radial-gradient(ellipse at 80% 70%,rgba(180,35,75,.12),transparent 40%),
-        radial-gradient(ellipse at 50% 100%,rgba(30,80,180,.12),transparent 45%);
+        radial-gradient(ellipse at 20% 20%,rgba(20,130,65,.17),transparent 40%),
+        radial-gradient(ellipse at 80% 70%,rgba(180,25,45,.13),transparent 40%),
+        radial-gradient(ellipse at 50% 100%,rgba(180,140,30,.08),transparent 45%);
     animation: ambient 15s ease-in-out infinite alternate;
 }
 
@@ -49,8 +49,8 @@ body::after {
     z-index: -1;
     pointer-events: none;
     background-image:
-        linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+        linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
     background-size: 38px 38px;
     mask-image: linear-gradient(to bottom,black,transparent 90%);
 }
@@ -60,9 +60,184 @@ body::after {
     100% { transform: translate(2%,-2%) scale(1.08); }
 }
 
+/* Falling snow */
+
+.snowfall {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.snowfall::before,
+.snowfall::after {
+    content: "";
+    position: absolute;
+    inset: -100% 0 0;
+    background-image:
+        radial-gradient(2px 2px at 40px 60px,white 50%,transparent 100%),
+        radial-gradient(3px 3px at 130px 180px,rgba(255,255,255,.8) 50%,transparent 100%),
+        radial-gradient(2px 2px at 260px 90px,white 50%,transparent 100%),
+        radial-gradient(3px 3px at 350px 250px,rgba(255,255,255,.7) 50%,transparent 100%),
+        radial-gradient(2px 2px at 480px 140px,white 50%,transparent 100%),
+        radial-gradient(3px 3px at 570px 300px,rgba(255,255,255,.8) 50%,transparent 100%),
+        radial-gradient(2px 2px at 690px 40px,white 50%,transparent 100%),
+        radial-gradient(3px 3px at 780px 210px,rgba(255,255,255,.7) 50%,transparent 100%);
+    background-size: 850px 350px;
+    animation: snowfall 17s linear infinite;
+}
+
+.snowfall::after {
+    opacity: .55;
+    background-size: 600px 280px;
+    animation: snowfall 25s linear infinite;
+    animation-delay: -12s;
+}
+
+@keyframes snowfall {
+    from { transform: translate3d(0,-10%,0); }
+    to { transform: translate3d(45px,100%,0); }
+}
+
+/* Christmas lights across top */
+
+.christmas-lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 53px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.light-wire {
+    position: absolute;
+    top: 0;
+    left: -2%;
+    width: 104%;
+    height: 27px;
+    border-bottom: 2px solid rgba(160,160,160,.5);
+    border-radius: 0 0 50% 50%;
+}
+
+.bulb {
+    position: absolute;
+    top: 23px;
+    width: 11px;
+    height: 15px;
+    border-radius: 50% 50% 45% 45%;
+    animation: bulbGlow 2s ease-in-out infinite alternate;
+}
+
+.bulb:nth-child(2) { left: 4%; background: #ff3333; box-shadow: 0 0 12px #ff3333; }
+.bulb:nth-child(3) { left: 12%; background: #35e66b; box-shadow: 0 0 12px #35e66b; animation-delay: .4s; }
+.bulb:nth-child(4) { left: 20%; background: #ffe45c; box-shadow: 0 0 12px #ffe45c; animation-delay: .8s; }
+.bulb:nth-child(5) { left: 28%; background: #55caff; box-shadow: 0 0 12px #55caff; animation-delay: .2s; }
+.bulb:nth-child(6) { left: 36%; background: #ff3333; box-shadow: 0 0 12px #ff3333; animation-delay: .6s; }
+.bulb:nth-child(7) { left: 44%; background: #35e66b; box-shadow: 0 0 12px #35e66b; animation-delay: 1s; }
+.bulb:nth-child(8) { left: 52%; background: #ffe45c; box-shadow: 0 0 12px #ffe45c; animation-delay: .3s; }
+.bulb:nth-child(9) { left: 60%; background: #55caff; box-shadow: 0 0 12px #55caff; animation-delay: .7s; }
+.bulb:nth-child(10) { left: 68%; background: #ff3333; box-shadow: 0 0 12px #ff3333; animation-delay: .1s; }
+.bulb:nth-child(11) { left: 76%; background: #35e66b; box-shadow: 0 0 12px #35e66b; animation-delay: .5s; }
+.bulb:nth-child(12) { left: 84%; background: #ffe45c; box-shadow: 0 0 12px #ffe45c; animation-delay: .9s; }
+.bulb:nth-child(13) { left: 92%; background: #55caff; box-shadow: 0 0 12px #55caff; animation-delay: .4s; }
+
+@keyframes bulbGlow {
+    from { filter: brightness(.65); }
+    to { filter: brightness(1.5); }
+}
+
+/* Christmas trees */
+
+.christmas-tree {
+    position: fixed;
+    bottom: 0;
+    width: 125px;
+    height: 205px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .85;
+}
+
+.tree-left {
+    left: 5px;
+}
+
+.tree-right {
+    right: 5px;
+    transform: scaleX(-1);
+}
+
+.tree-body {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    width: 125px;
+    height: 185px;
+    background:
+        radial-gradient(circle at 35% 35%,#ffdf59 0 3px,transparent 4px),
+        radial-gradient(circle at 65% 27%,#ff4242 0 3px,transparent 4px),
+        radial-gradient(circle at 47% 53%,#54caff 0 3px,transparent 4px),
+        radial-gradient(circle at 72% 61%,#ffe45c 0 3px,transparent 4px),
+        radial-gradient(circle at 27% 69%,#ff4242 0 3px,transparent 4px),
+        radial-gradient(circle at 58% 78%,#55e77b 0 3px,transparent 4px),
+        radial-gradient(circle at 45% 15%,#ffe45c 0 3px,transparent 4px),
+        linear-gradient(135deg,#116c37,#06351d);
+    clip-path: polygon(
+        50% 0,
+        100% 48%,
+        78% 48%,
+        100% 75%,
+        73% 75%,
+        100% 100%,
+        0 100%,
+        27% 75%,
+        0 75%,
+        22% 48%,
+        0 48%
+    );
+    filter: drop-shadow(0 0 10px rgba(20,180,75,.25));
+}
+
+.tree-trunk {
+    position: absolute;
+    bottom: 0;
+    left: 51px;
+    width: 24px;
+    height: 30px;
+    background: #684021;
+}
+
+.tree-star {
+    position: absolute;
+    top: -9px;
+    left: 49px;
+    color: #ffe45c;
+    font-size: 24px;
+    text-shadow: 0 0 12px #ffe45c;
+    z-index: 2;
+}
+
+.tree-left .tree-body {
+    animation: treeLights 3s ease-in-out infinite alternate;
+}
+
+.tree-right .tree-body {
+    animation: treeLights 3s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes treeLights {
+    from { filter: brightness(.8); }
+    to { filter: brightness(1.3); }
+}
+
 /* Header */
 
 .header-container {
+    position: relative;
+    z-index: 1;
     text-align: center;
     margin: 0 auto 35px;
     animation: fadeDown .7s ease both;
@@ -76,16 +251,17 @@ h1 {
     text-transform: uppercase;
     background: linear-gradient(
         100deg,
-        #fff 15%,
-        #ff7777 48%,
-        #fff 80%
+        #ffffff 10%,
+        #e74b4b 35%,
+        #35d879 60%,
+        #ffffff 85%
     );
     background-size: 200% auto;
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
     animation: titleShine 7s linear infinite;
-    filter: drop-shadow(0 0 18px rgba(239,68,68,.25));
+    filter: drop-shadow(0 0 18px rgba(30,180,90,.2));
 }
 
 @keyframes titleShine {
@@ -95,6 +271,8 @@ h1 {
 /* Controls */
 
 .controls {
+    position: relative;
+    z-index: 1;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -125,7 +303,7 @@ h1 {
     min-height: 46px;
     border: 1px solid rgba(255,255,255,.1);
     border-radius: 10px;
-    background: rgba(20,20,32,.85);
+    background: rgba(20,25,25,.9);
     color: white;
     font: inherit;
     outline: none;
@@ -142,8 +320,8 @@ h1 {
 }
 
 .search-input:focus {
-    border-color: #ef4444;
-    box-shadow: 0 0 20px rgba(239,68,68,.16);
+    border-color: #28b866;
+    box-shadow: 0 0 20px rgba(40,184,102,.16);
 }
 
 .sort-btn {
@@ -157,14 +335,16 @@ h1 {
 
 .sort-btn:hover,
 .sort-btn.active {
-    border-color: #ef4444;
-    background: rgba(239,68,68,.1);
-    box-shadow: 0 0 18px rgba(239,68,68,.15);
+    border-color: #28b866;
+    background: rgba(40,184,102,.1);
+    box-shadow: 0 0 18px rgba(40,184,102,.15);
 }
 
 /* Game grid */
 
 .container {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(4,minmax(0,1fr));
     gap: 17px;
@@ -200,7 +380,7 @@ h1 {
             var(--glow-color),
             transparent 75%
         ),
-        linear-gradient(145deg,#181824,#0c0c15 75%);
+        linear-gradient(145deg,#181c1b,#0b110e 75%);
 
     box-shadow:
         0 12px 30px rgba(0,0,0,.35),
@@ -394,7 +574,7 @@ h1 {
 }
 
 @media(max-width:620px) {
-    body { padding: 27px 14px 40px; }
+    body { padding: 65px 14px 220px; }
 
     .container {
         grid-template-columns: repeat(2,minmax(0,1fr));
@@ -407,6 +587,16 @@ h1 {
     }
 
     .card h2 { font-size: .9rem; }
+
+    .christmas-tree {
+        transform: scale(.7);
+        transform-origin: bottom left;
+    }
+
+    .tree-right {
+        transform: scaleX(-1) scale(.7);
+        transform-origin: bottom right;
+    }
 }
 
 @media(max-width:360px) {
@@ -448,6 +638,39 @@ h1 {
 </head>
 
 <body>
+
+<!-- Snow -->
+<div class="snowfall"></div>
+
+<!-- Christmas lights -->
+<div class="christmas-lights">
+    <div class="light-wire"></div>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+</div>
+
+<!-- Christmas trees -->
+<div class="christmas-tree tree-left">
+    <div class="tree-star">★</div>
+    <div class="tree-body"></div>
+    <div class="tree-trunk"></div>
+</div>
+
+<div class="christmas-tree tree-right">
+    <div class="tree-star">★</div>
+    <div class="tree-body"></div>
+    <div class="tree-trunk"></div>
+</div>
 
 <header class="header-container">
     <h1>A-Z Project</h1>
