@@ -2,6 +2,7 @@
 <html lang="en-us">
 
 <head>
+	<base href="https://smashkarts.io/">
 	<script src="scripts/constants.js"></script>
 	
 	
@@ -86,6 +87,78 @@
 	</script>
 	<title>Smash Karts</title>
 	<link rel="stylesheet" href="css/main.css" />
+
+	<style id="az-project-smash-karts-fixes">
+		/* Run the game as a full-screen page inside the A-Z Project game slot. */
+		html, body {
+			width: 100% !important;
+			height: 100% !important;
+			min-height: 100% !important;
+			margin: 0 !important;
+			padding: 0 !important;
+			overflow: hidden !important;
+			background: #000 !important;
+		}
+		#mainContainer {
+			position: fixed !important;
+			inset: 0 !important;
+			width: 100% !important;
+			height: 100% !important;
+			max-width: none !important;
+			margin: 0 !important;
+			padding: 0 !important;
+			background: #000 !important;
+		}
+		#gameContainer, #gameCanvasWrapper {
+			position: absolute !important;
+			inset: 0 !important;
+			width: 100% !important;
+			height: 100% !important;
+			max-width: none !important;
+			max-height: none !important;
+			margin: 0 !important;
+			padding: 0 !important;
+			background: #000 !important;
+		}
+		#gameCanvas {
+			display: block !important;
+			width: 100% !important;
+			height: 100% !important;
+			max-width: none !important;
+			max-height: none !important;
+			outline: none !important;
+		}
+		/* Hide the website's portal header, including its Discord/TikTok logos. */
+		#frameBar, #frameLeft, #frameRight, #frameBanner,
+		#framePlayMobilePanel, #frameControlsPanel {
+			display: none !important;
+			visibility: hidden !important;
+			pointer-events: none !important;
+		}
+		/* Hide video ads, ad slots, and the 'Skip in 10s' countdown button. */
+		#pw-video-container, #pw-video-skip-btn, #preroll,
+		#adContainerLoadingLeft, #adContainerMainMenu, #adContainerWin,
+		#adContainerSpectate, #adContainerDeath,
+		#pw_loading, #pw_mainmenu, #pw_mainmenu_dummy, #pw_roundend,
+		#pw_spectate, #pw_ondeath, #pw_video_placeholder,
+		#smashkarts-io_300x600_2, #smashkarts-io_300x250,
+		#smashkarts-io_300x250_2, #smashkarts-io_300x250_3,
+		#smashkarts-io_728x90-new, #smashkarts-io_970x250_md,
+		#smashkarts-io_320x100 {
+			display: none !important;
+			visibility: hidden !important;
+			width: 0 !important;
+			height: 0 !important;
+			min-width: 0 !important;
+			min-height: 0 !important;
+			max-width: 0 !important;
+			max-height: 0 !important;
+			overflow: hidden !important;
+			pointer-events: none !important;
+		}
+		/* Keep the A-Z Project Clever shortcut above the game. */
+		#loader { z-index: 1000 !important; }
+	</style>
 	<meta name="viewport" content="minimal-ui, user-scalable=no, initial-scale=1, maximum-scale=1, width=device-width, viewport-fit=cover" />
 
 	<script src="scripts/ads-ab-test.js"></script>
@@ -93,7 +166,6 @@
 </head>
 
 <body>
-    <body>
 <button onclick="window.location.href='https://www.clever.com'"
 style="position:fixed; top:10px; right:10px; z-index:99999;
 background:#222; color:white; border:1px solid #555;
@@ -102,7 +174,6 @@ font-size:20px; cursor:pointer;">
 !
 </button>
 
-<div id="mainContainer">
 <div id="mainContainer">
 	<div id="gameContainer">
 		<div id="gameCanvasWrapper">
@@ -286,11 +357,7 @@ font-size:20px; cursor:pointer;">
 		}
 	}
 
-	//Used for installing progressive web apps
-	if ('serviceWorker' in navigator)
-	{
-		navigator.serviceWorker.register('service-worker2.js');
-	}
+	// Service worker registration omitted: this page is hosted on a different origin.
 
 	const firebaseConfig = {
     apiKey: "AIzaSyAdY2qq9083amKDS0R8tn2tjIKQB8mocco",
