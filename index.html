@@ -1301,6 +1301,407 @@ body[data-theme="light"] .footer-inner strong { color:#263b60; }
     .card:hover,.ghost:hover,.cta:hover { transform:none !important; }
 }
 
+
+
+/* ================================================================
+   A–Z CONSOLE HOME — neutral PS5-inspired library
+   ================================================================ */
+body[data-theme="normal"] {
+  --accent:#aeb8c7; --accent-rgb:174,184,199;
+  background:radial-gradient(ellipse at 72% -10%,rgba(145,160,184,.12),transparent 42rem),#0b0e13 !important;
+}
+.snowfall,.snowflake-mini { display:none !important; }
+.app-shell { grid-template-columns:220px minmax(0,1fr); }
+.sidebar { background:linear-gradient(180deg,#151a22,#0c1016) !important; }
+.topbar { background:rgba(11,14,19,.88) !important; }
+.hero { grid-template-columns:1fr; padding-top:42px; padding-bottom:30px; }
+.hero::before { right:0; width:55%; opacity:.45; }
+.hero-metrics { display:none; }
+.hero h1 { font-size:clamp(38px,4.4vw,62px); }
+.hero-actions { margin-top:20px; }
+.board { padding-top:0; }
+.board-heading-row { margin-bottom:16px; }
+.toolbar { margin-bottom:22px; }
+.console-feature {
+  position:relative; min-height:260px; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr);
+  gap:24px; align-items:center; overflow:hidden; padding:30px clamp(22px,4vw,48px);
+  margin:0 0 25px; border:1px solid rgba(174,184,199,.16); border-radius:20px;
+  background:linear-gradient(105deg,rgba(31,37,47,.98),rgba(18,23,31,.97) 58%,rgba(26,31,40,.96));
+  box-shadow:0 22px 55px rgba(0,0,0,.25);
+}
+.console-feature::before { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,rgba(174,184,199,.045),transparent 62%); }
+.feature-copy { position:relative; z-index:2; max-width:610px; }
+.feature-kicker { display:inline-flex; align-items:center; gap:9px; color:#aeb8c7; font-size:9px; font-weight:800; letter-spacing:.2em; }
+.feature-dot { width:7px; height:7px; border-radius:50%; background:#aeb8c7; box-shadow:0 0 12px rgba(174,184,199,.55); }
+.feature-slot { float:right; color:#758196; font-size:10px; font-weight:800; letter-spacing:.12em; font-variant-numeric:tabular-nums; }
+.feature-copy h3 { margin:17px 0 9px; color:#f2f4f7; font:700 clamp(30px,3.4vw,48px)/1.02 var(--font-display); letter-spacing:-.045em; }
+.feature-copy p { max-width:55ch; min-height:42px; margin:0; color:#a6afbd; font-size:13px; line-height:1.65; }
+.feature-tags { display:flex; gap:8px; margin-top:16px; }
+.feature-tags span { padding:5px 9px; border:1px solid rgba(174,184,199,.17); border-radius:6px; background:rgba(174,184,199,.07); color:#c0c8d3; font-size:9px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+.feature-actions { display:flex; align-items:center; gap:15px; flex-wrap:wrap; margin-top:21px; }
+.feature-play { min-width:116px; min-height:42px; display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:0 18px; border-radius:9px; background:linear-gradient(135deg,#e2e6ec,#9da8b8); color:#141a23; font-size:11px; font-weight:900; letter-spacing:.06em; text-decoration:none; transition:transform .18s,filter .18s; }
+.feature-play:hover { transform:translateY(-2px); filter:brightness(1.08); }
+.feature-play.is-disabled { opacity:.38; pointer-events:none; }
+.feature-hint { color:#7e899a; font-size:10px; }
+.feature-art { position:relative; min-height:205px; display:grid; place-items:center; }
+.art-glow { position:absolute; width:230px; height:170px; border-radius:50%; background:radial-gradient(ellipse,rgba(174,184,199,.19),transparent 68%); filter:blur(15px); }
+.art-orbit { position:absolute; width:185px; height:185px; border:1px solid rgba(174,184,199,.15); border-radius:50%; transform:rotate(-25deg) scaleY(.48); }
+.orbit-two { width:245px; height:245px; border-color:rgba(174,184,199,.08); transform:rotate(35deg) scaleY(.42); }
+.art-mark { position:relative; z-index:1; width:138px; height:138px; display:grid; place-items:center; border:1px solid rgba(220,227,237,.28); border-radius:28px; background:linear-gradient(145deg,#394352,#1a202a); color:#e8edf4; font:700 38px var(--font-display); letter-spacing:-.06em; box-shadow:0 24px 55px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.12); transform:rotate(-7deg); }
+.rail-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0 2px 12px; color:#dfe4ec; font-size:10px; font-weight:900; letter-spacing:.15em; }
+.rail-heading span+span { color:#758196; font-size:8px; letter-spacing:.12em; }
+#gameGrid.grid { display:flex; align-items:stretch; gap:14px; overflow-x:auto; overflow-y:hidden; padding:7px 4px 22px; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#596474 transparent; }
+#gameGrid .card { flex:0 0 190px; min-height:205px; scroll-snap-align:center; cursor:pointer; background:linear-gradient(145deg,#252c37,#171c24); border-color:rgba(174,184,199,.13); }
+#gameGrid .card::after { background:linear-gradient(180deg,#aeb8c7,#657184); }
+#gameGrid .card.is-selected { transform:translateY(-5px) scale(1.025); border-color:#c0c9d5; box-shadow:0 0 0 2px rgba(174,184,199,.17),0 19px 38px rgba(0,0,0,.32); }
+#gameGrid .card.is-selected .mono { background:linear-gradient(145deg,#788598,#3b4554); color:white; border-color:rgba(235,240,247,.34); }
+#gameGrid .card:focus-visible { outline:2px solid #d2d9e2; outline-offset:3px; }
+#gameGrid .card h2 { font-size:15px; }
+#gameGrid .card .play { border-color:rgba(174,184,199,.25); background:rgba(174,184,199,.10); color:#e0e5ec; }
+#gameGrid .card.is-selected .play { background:#aeb8c7; color:#111720; }
+#gameGrid .card.is-soon { opacity:.55; }
+#gameGrid .card .fav { z-index:3; }
+.footer { border-top:1px solid rgba(174,184,199,.1); }
+@media (max-width:980px) {
+  .app-shell { grid-template-columns:1fr; }
+  .sidebar { position:relative; height:auto; padding:14px 18px; flex-direction:row; align-items:center; gap:16px; overflow-x:auto; }
+  .brand { padding:0; flex:none; }
+  .sidebar-divider,.sidebar-spacer,.sidebar-weather,.sidebar-foot,.sidebar-section-label { display:none; }
+  .genre-nav { flex-direction:row; min-width:max-content; }
+  .genre-filter { width:auto; min-height:36px; padding:0 9px; }
+  .genre-count { display:none; }
+  .topbar { position:relative; }
+}
+@media (max-width:720px) {
+  .topbar { flex-wrap:wrap; padding:13px 18px; }
+  .topbar-right { width:100%; justify-content:space-between; flex-wrap:wrap; gap:9px; }
+  .central-clock { display:none; }
+  .hero { padding-top:30px; }
+  .console-feature { grid-template-columns:1fr; min-height:0; padding:24px; }
+  .feature-art { position:absolute; right:-35px; top:24px; width:190px; min-height:160px; opacity:.32; }
+  .feature-copy { max-width:100%; }
+  .feature-copy p { max-width:40ch; }
+  #gameGrid .card { flex-basis:165px; min-height:190px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #gameGrid .card,.feature-play { transition:none !important; }
+}
+
+
+/* ================================================================
+   OG THEME — restores the original A-Z grid interface
+   The PS5-inspired console view remains the default.
+   ================================================================ */
+body[data-layout="og"] .console-feature,
+body[data-layout="og"] .rail-heading { display:none !important; }
+body[data-layout="og"] .hero {
+  grid-template-columns:minmax(0,1.55fr) minmax(230px,.75fr);
+  padding-top:clamp(44px,6vw,78px);
+  padding-bottom:clamp(42px,5vw,70px);
+}
+body[data-layout="og"] .hero::before { right:4%; width:43%; opacity:1; }
+body[data-layout="og"] .hero-metrics { display:block !important; }
+body[data-layout="og"] .board { padding-top:10px; }
+body[data-layout="og"] .board-heading-row { margin-bottom:22px; }
+body[data-layout="og"] .toolbar { margin-bottom:18px; }
+body[data-layout="og"] #gameGrid.grid {
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;
+  gap:14px;
+  overflow:visible;
+  padding:0;
+  scroll-snap-type:none;
+  scrollbar-width:auto;
+}
+body[data-layout="og"] #gameGrid .card {
+  flex:initial;
+  min-height:184px;
+  cursor:default;
+  scroll-snap-align:none;
+  transform:none;
+  border-color:rgba(174,184,199,.13);
+  background:linear-gradient(145deg,rgba(29,34,42,.94),rgba(17,21,27,.96));
+  box-shadow:0 8px 22px rgba(0,0,0,.10);
+}
+body[data-layout="og"] #gameGrid .card:hover {
+  transform:translateY(-4px);
+  border-color:rgba(174,184,199,.34);
+  background:linear-gradient(145deg,rgba(37,43,52,.98),rgba(19,23,30,.98));
+  box-shadow:0 18px 34px rgba(0,0,0,.24),0 0 0 1px rgba(174,184,199,.06);
+}
+body[data-layout="og"] #gameGrid .card::after { background:linear-gradient(180deg,#9ba6b5,#596575); }
+body[data-layout="og"] #gameGrid .card.is-selected { transform:none; border-color:rgba(174,184,199,.13); box-shadow:0 8px 22px rgba(0,0,0,.10); }
+body[data-layout="og"] #gameGrid .card .play { background:rgba(174,184,199,.10); border-color:rgba(174,184,199,.24); color:#d2d9e3; }
+body[data-layout="og"] #gameGrid .card:hover .play { background:#687487; border-color:#9ba6b5; color:#fff; }
+body[data-layout="og"] #gameGrid .card.is-soon { opacity:.72; }
+body[data-layout="og"] .hero h1 { font-size:clamp(42px,5.2vw,76px); }
+body[data-layout="og"] .hero-actions { margin-top:26px; }
+@media (max-width:1100px) {
+  body[data-layout="og"] #gameGrid.grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:760px) {
+  body[data-layout="og"] .hero { grid-template-columns:1fr; padding-top:30px; }
+  body[data-layout="og"] .hero-metrics { display:none !important; }
+  body[data-layout="og"] #gameGrid.grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+  body[data-layout="og"] #gameGrid .card { min-height:175px; padding:14px; }
+}
+@media (max-width:420px) {
+  body[data-layout="og"] #gameGrid.grid { grid-template-columns:1fr; }
+}
+
+
+/* ================================================================
+   OG MODE — classic A-Z grid on the new website
+   No seasonal decorations; the Console mode remains unchanged.
+   ================================================================ */
+body[data-layout="og"] {
+    --bg:#05050f;
+    --surface:#0d0d1b;
+    --surface-2:#121225;
+    --ink:#f3f2ff;
+    --muted:#a7a5c4;
+    --accent:#7770e8;
+    --accent-rgb:119,112,232;
+    background:
+      radial-gradient(ellipse at 18% 0%,rgba(99,102,241,.10),transparent 42rem),
+      radial-gradient(ellipse at 85% 55%,rgba(99,102,241,.055),transparent 40rem),
+      #05050f !important;
+    color:#f3f2ff;
+}
+body[data-layout="og"]::before {
+    opacity:1;
+    background-image:
+      linear-gradient(rgba(99,102,241,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(99,102,241,.035) 1px,transparent 1px);
+    background-size:38px 38px;
+    mask-image:none;
+}
+body[data-layout="og"] .snowfall,
+body[data-layout="og"] .backdrop { display:none !important; }
+body[data-layout="og"] .app-shell { grid-template-columns:minmax(0,1fr); }
+body[data-layout="og"] .sidebar { display:none !important; }
+body[data-layout="og"] .main-column { width:100%; }
+body[data-layout="og"] .main-column::before { display:none; }
+body[data-layout="og"] .topbar {
+    min-height:62px;
+    justify-content:flex-end;
+    padding:10px clamp(16px,3vw,34px);
+    background:rgba(5,5,15,.82);
+    border-bottom:1px solid rgba(120,115,230,.13);
+    box-shadow:none;
+    backdrop-filter:blur(14px);
+}
+body[data-layout="og"] .topbar-heading,
+body[data-layout="og"] .central-clock,
+body[data-layout="og"] .live-pill,
+body[data-layout="og"] .random-top { display:none !important; }
+body[data-layout="og"] .topbar-right { width:100%; justify-content:flex-end; }
+body[data-layout="og"] .theme-control { min-width:126px; }
+body[data-layout="og"] .theme-control-label { color:#8985c9; }
+body[data-layout="og"] .theme-control select {
+    background:#101020;
+    color:#e7e6ff;
+    border-color:rgba(119,112,232,.25);
+}
+body[data-layout="og"] .wrap {
+    width:100%;
+    max-width:1180px;
+    margin-inline:auto;
+    padding-left:clamp(16px,3vw,28px);
+    padding-right:clamp(16px,3vw,28px);
+}
+body[data-layout="og"] .hero {
+    display:block;
+    padding-top:clamp(42px,6vw,68px);
+    padding-bottom:25px;
+    text-align:center;
+}
+body[data-layout="og"] .hero::before,
+body[data-layout="og"] .hero-metrics,
+body[data-layout="og"] .hero-actions { display:none !important; }
+body[data-layout="og"] .hero-overline {
+    justify-content:center;
+    color:#9995dc;
+    font-size:10px;
+    letter-spacing:.24em;
+}
+body[data-layout="og"] .hero-overline .overline-line { background:#7770e8; }
+body[data-layout="og"] .hero h1 {
+    margin:10px 0 12px;
+    color:#f5f4ff;
+    font:900 clamp(42px,7vw,68px)/1.05 var(--font-display);
+    letter-spacing:.035em;
+}
+body[data-layout="og"] .hero h1 .accent {
+    background-image:linear-gradient(95deg,#aaa6ff,#7770e8 55%,#c2bfff) !important;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+body[data-layout="og"] .lede {
+    max-width:560px;
+    margin:0 auto;
+    color:#9291b0;
+    font-size:14px;
+}
+body[data-layout="og"] .board { padding-top:20px; padding-bottom:34px; }
+body[data-layout="og"] .board-heading-row {
+    justify-content:center;
+    margin-bottom:20px;
+    text-align:center;
+}
+body[data-layout="og"] .board-heading-row > div { text-align:center; }
+body[data-layout="og"] .section-kicker { color:#7770e8; }
+body[data-layout="og"] .board-heading-row h2 { color:#f1f0ff; }
+body[data-layout="og"] .board-meta { display:none; }
+body[data-layout="og"] .toolbar {
+    max-width:900px;
+    margin:0 auto 24px;
+    padding:0;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    background:transparent;
+    border:0;
+    box-shadow:none;
+}
+body[data-layout="og"] .field {
+    flex:1 1 300px;
+    max-width:420px;
+    min-height:46px;
+    background:rgba(14,14,29,.92);
+    border:1px solid rgba(119,112,232,.2);
+    border-radius:10px;
+}
+body[data-layout="og"] .field:focus-within {
+    border-color:#7770e8;
+    box-shadow:0 0 0 3px rgba(119,112,232,.10);
+}
+body[data-layout="og"] .field input { color:#f2f1ff; }
+body[data-layout="og"] .field input::placeholder { color:#77768f; }
+body[data-layout="og"] .field kbd { display:none; }
+body[data-layout="og"] .toolbar-right { flex:0 0 auto; }
+body[data-layout="og"] .chips { display:none !important; }
+body[data-layout="og"] #sortBtn {
+    min-height:46px;
+    padding:0 17px;
+    border-radius:10px;
+    border:1px solid rgba(119,112,232,.22);
+    background:rgba(14,14,29,.92);
+    color:#c4c1ff;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+}
+body[data-layout="og"] #sortBtn:hover,
+body[data-layout="og"] #sortBtn[aria-pressed="true"] {
+    border-color:#7770e8;
+    background:rgba(119,112,232,.12);
+}
+body[data-layout="og"] #gameGrid.grid {
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px;
+    overflow:visible;
+    padding:0;
+    scroll-snap-type:none;
+}
+body[data-layout="og"] #gameGrid .card {
+    min-width:0;
+    min-height:178px;
+    padding:20px 17px 16px;
+    border:1px solid rgba(119,112,232,.16);
+    border-radius:14px;
+    background:
+      radial-gradient(circle at 50% -20%,rgba(99,102,241,.13),transparent 76%),
+      linear-gradient(145deg,#151525,#0b0b17 78%);
+    box-shadow:0 12px 28px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.025);
+    cursor:default;
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+body[data-layout="og"] #gameGrid .card::after {
+    left:15%; right:15%; top:0; bottom:auto; width:70%; height:2px;
+    background:linear-gradient(90deg,transparent,#7770e8,#aaa6ff,transparent);
+}
+body[data-layout="og"] #gameGrid .card::before {
+    background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.045) 48%,transparent 70%);
+}
+body[data-layout="og"] #gameGrid .card:hover {
+    transform:translateY(-5px);
+    border-color:rgba(145,139,255,.52);
+    background:linear-gradient(145deg,#1b1a32,#0e0d1c 78%);
+    box-shadow:0 18px 36px rgba(0,0,0,.38),0 0 22px rgba(99,102,241,.10);
+}
+body[data-layout="og"] #gameGrid .card.is-selected {
+    border-color:rgba(119,112,232,.16);
+    box-shadow:0 12px 28px rgba(0,0,0,.28);
+}
+body[data-layout="og"] #gameGrid .card-top { margin-bottom:15px; }
+body[data-layout="og"] #gameGrid .mono {
+    width:38px; height:38px;
+    border-radius:10px;
+    border:1px solid rgba(119,112,232,.22);
+    background:linear-gradient(145deg,rgba(119,112,232,.22),rgba(119,112,232,.07));
+    color:#c4c1ff;
+}
+body[data-layout="og"] #gameGrid .idx { color:#77768f; }
+body[data-layout="og"] #gameGrid .card h2 {
+    margin:0 0 14px;
+    color:#f0efff;
+    font-size:16px;
+    font-weight:750;
+}
+body[data-layout="og"] #gameGrid .genre-tag { display:none; }
+body[data-layout="og"] #gameGrid .card-foot {
+    margin-top:auto;
+    padding-top:10px;
+    border-top:1px solid rgba(119,112,232,.12);
+}
+body[data-layout="og"] #gameGrid .play {
+    min-height:35px;
+    width:100%;
+    border:1px solid rgba(119,112,232,.28);
+    border-radius:8px;
+    background:rgba(119,112,232,.10);
+    color:#bdbaff;
+    font-size:11px;
+    font-weight:850;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+}
+body[data-layout="og"] #gameGrid .card:hover .play {
+    background:#7770e8;
+    border-color:#9d98ff;
+    color:#fff;
+}
+body[data-layout="og"] #gameGrid .card.is-soon {
+    opacity:.48;
+    border-style:dashed;
+}
+body[data-layout="og"] #gameGrid .soon-tag { color:#8d8ba7; }
+body[data-layout="og"] .footer { background:transparent; border-top:1px solid rgba(119,112,232,.10); }
+body[data-layout="og"] .footer-inner { justify-content:center; text-align:center; }
+body[data-layout="og"] .footer-inner p:last-child { display:none; }
+@media (max-width:1000px) {
+    body[data-layout="og"] #gameGrid.grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:700px) {
+    body[data-layout="og"] .hero { padding-top:32px; }
+    body[data-layout="og"] #gameGrid.grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    body[data-layout="og"] #gameGrid .card { min-height:165px; padding:16px 13px 13px; }
+    body[data-layout="og"] .toolbar { align-items:stretch; }
+    body[data-layout="og"] .toolbar-right { display:flex; }
+}
+@media (max-width:420px) {
+    body[data-layout="og"] #gameGrid.grid { grid-template-columns:1fr; }
+    body[data-layout="og"] .toolbar { flex-direction:column; }
+    body[data-layout="og"] .field { max-width:none; }
+    body[data-layout="og"] .toolbar-right { width:100%; }
+    body[data-layout="og"] #sortBtn { width:100%; }
+}
+
 </style>
 </head>
 
@@ -1309,12 +1710,7 @@ body[data-theme="light"] .footer-inner strong { color:#263b60; }
 <a class="skip" href="#games">Skip to games</a>
 
 <div class="backdrop" aria-hidden="true"></div>
-<div class="snowfall" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span><span></span>
-</div>
+
 
 
 <div class="app-shell">
@@ -1340,8 +1736,8 @@ body[data-theme="light"] .footer-inner strong { color:#263b60; }
 
         <div class="sidebar-spacer"></div>
         <div class="sidebar-weather" id="themeInfo" aria-label="Current theme">
-            <span class="weather-mark" id="themeInfoIcon" aria-hidden="true">❄</span>
-            <div><strong id="themeInfoTitle">WINTER MODE</strong><small id="themeInfoSubtitle">Stay cozy. Play more.</small></div>
+            <span class="weather-mark" id="themeInfoIcon" aria-hidden="true">●</span>
+            <div><strong id="themeInfoTitle">NORMAL MODE</strong><small id="themeInfoSubtitle">Clean, simple, and balanced.</small></div>
         </div>
         <div class="sidebar-foot"><span class="status-dot"></span><span><b id="sidebarLiveText">16 games ready</b><small>Library status</small></span></div>
     </aside>
@@ -1362,8 +1758,8 @@ body[data-theme="light"] .footer-inner strong { color:#263b60; }
                 <label class="theme-control"><span class="theme-control-label">MODE</span>
                     <select id="themeSelect" aria-label="Choose a visual theme">
                         <option value="normal">● Normal</option>
+                        <option value="og">▦ OG Theme</option>
                         <option value="redblue">◈ Red &amp; Blue</option>
-                        <option value="winter">❄ Winter</option>
                         <option value="midnight">✦ Midnight</option>
                         <option value="light">☀ Light</option>
                         <option value="sunset">◒ Sunset</option>
@@ -1377,9 +1773,9 @@ body[data-theme="light"] .footer-inner strong { color:#263b60; }
         <main id="top" class="page-content">
             <section class="wrap hero" aria-labelledby="pageTitle">
                 <div class="hero-copy">
-                    <div class="hero-overline"><span class="overline-line"></span> <span id="heroThemeLabel">THE WINTER GAME COLLECTION</span> <span class="snowflake-mini" id="heroThemeIcon" aria-hidden="true">❄</span></div>
-                    <h1 id="pageTitle">Find your next<br><span class="accent">favorite game.</span></h1>
-                    <p class="lede">A handpicked collection of browser games. No installs, no accounts — just choose a game and jump right in.</p>
+                    <div class="hero-overline"><span class="overline-line"></span> <span id="heroThemeLabel">THE A–Z GAME COLLECTION</span> <span class="snowflake-mini" id="heroThemeIcon" aria-hidden="true">●</span></div>
+                    <h1 id="pageTitle">Your games.<br><span class="accent">Your next session.</span></h1>
+                    <p class="lede">Pick a game, check out its details, and jump straight in. Your library is ready whenever you are.</p>
                     <div class="hero-actions">
                         <a class="cta" href="#games">Explore the library <span aria-hidden="true">↗</span></a>
                         <button type="button" class="cta secondary" id="randomBtnHero"><span aria-hidden="true">✦</span> Pick for me</button>
@@ -1424,7 +1820,26 @@ body[data-theme="light"] .footer-inner strong { color:#263b60; }
                     </div>
                 </div>
 
-                <div class="grid" id="gameGrid"></div>
+                <section class="console-feature" aria-label="Selected game">
+                    <div class="feature-copy">
+                        <span class="feature-kicker"><span class="feature-dot"></span> NOW SELECTED</span>
+                        <span class="feature-slot" id="featureSlot">01 / 25</span>
+                        <h3 id="featureTitle">Football Bros</h3>
+                        <p id="featureDescription">Choose a game from your library to see its details here.</p>
+                        <div class="feature-tags"><span id="featureGenre">Sports</span><span id="featureStatus">READY TO PLAY</span></div>
+                        <div class="feature-actions">
+                            <a class="feature-play" id="featurePlay" href="game1/index.html"><span aria-hidden="true">▶</span> Play</a>
+                            <span class="feature-hint">Use ← → to browse · Enter to play</span>
+                        </div>
+                    </div>
+                    <div class="feature-art" aria-hidden="true">
+                        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+                        <div class="art-mark" id="featureMark">FB</div>
+                        <div class="art-glow"></div>
+                    </div>
+                </section>
+                <div class="rail-heading"><span>YOUR GAMES</span><span>SELECT A TILE TO PREVIEW</span></div>
+                <div class="grid" id="gameGrid" aria-label="Game carousel"></div>
 
                 <noscript>
                     <div class="empty">
@@ -1488,42 +1903,24 @@ if (centralClock) {
     window.setInterval(updateCentralClock, 1000);
 }
 
-const snowfall = document.querySelector(".snowfall");
-if (snowfall) {
-    const snowSymbols = ["❄", "❅", "❆", "✻"];
-    for (let i = 0; i < 105; i += 1) {
-        const flake = document.createElement("span");
-        flake.className = "snowflake";
-        flake.textContent = snowSymbols[i % snowSymbols.length];
-        flake.style.left = (Math.random() * 100) + "%";
-        flake.style.fontSize = (7 + Math.random() * 5) + "px";
-        flake.style.animationDuration = (12 + Math.random() * 14) + "s";
-        flake.style.animationDelay = (-Math.random() * 26) + "s";
-        flake.style.animationIterationCount = "infinite";
-        flake.style.animationPlayState = "running";
-        flake.style.setProperty("--drift", (Math.random() * 150 - 75) + "px");
-        flake.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
-        snowfall.append(flake);
-    }
-}
-
 const themeSelect = document.getElementById("themeSelect");
 if (themeSelect) {
     let savedTheme = "normal";
     try { savedTheme = localStorage.getItem("az-project-theme") || "normal"; } catch (error) {}
-    const validThemes = ["normal", "redblue", "winter", "midnight", "light", "sunset", "dark"];
+    const validThemes = ["normal", "og", "redblue", "midnight", "light", "sunset", "dark"];
     if (!validThemes.includes(savedTheme)) savedTheme = "normal";
     const themeDetails = {
         normal:   { title: "NORMAL MODE",   subtitle: "Clean, simple, and balanced.",     icon: "●", collection: "THE A–Z GAME COLLECTION" },
+        og:       { title: "OG THEME",       subtitle: "The original A–Z game grid is back.", icon: "▦", collection: "THE ORIGINAL A–Z COLLECTION" },
         redblue:  { title: "RED & BLUE MODE", subtitle: "The original red and blue look.", icon: "◈", collection: "THE RED & BLUE COLLECTION" },
-        winter:   { title: "WINTER MODE",   subtitle: "Stay cozy. Play more.",          icon: "❄", collection: "THE WINTER GAME COLLECTION" },
         midnight: { title: "MIDNIGHT MODE", subtitle: "A little mystery after dark.",   icon: "✦", collection: "THE AFTER-HOURS COLLECTION" },
         light:    { title: "LIGHT MODE",    subtitle: "Fresh look. Clear focus.",       icon: "☀", collection: "THE BRIGHT SIDE COLLECTION" },
         sunset:   { title: "SUNSET MODE",   subtitle: "Warm colors. Chill vibes.",      icon: "◒", collection: "THE SUNSET GAME COLLECTION" },
         dark:     { title: "DARK MODE",     subtitle: "Low light. Easy on the eyes.",   icon: "●", collection: "THE NIGHT MODE COLLECTION" }
     };
     const applyTheme = (theme) => {
-        document.body.dataset.theme = theme;
+        document.body.dataset.theme = theme === "og" ? "normal" : theme;
+        document.body.dataset.layout = theme === "og" ? "og" : "console";
         themeSelect.value = theme;
         const details = themeDetails[theme];
         document.getElementById("themeInfoTitle").textContent = details.title;
@@ -1531,6 +1928,15 @@ if (themeSelect) {
         document.getElementById("themeInfoIcon").textContent = details.icon;
         document.getElementById("heroThemeLabel").textContent = details.collection;
         document.getElementById("heroThemeIcon").textContent = details.icon;
+        const pageTitle = document.getElementById("pageTitle");
+        const lede = document.querySelector(".hero .lede");
+        if (theme === "og") {
+            pageTitle.innerHTML = 'A-Z <span class="accent">Project</span>';
+            lede.textContent = "Choose a game and jump straight in.";
+        } else {
+            pageTitle.innerHTML = 'Your games.<br><span class="accent">Your next session.</span>';
+            lede.textContent = "Pick a game, check out its details, and jump straight in. Your library is ready whenever you are.";
+        }
     };
     applyTheme(savedTheme);
     themeSelect.addEventListener("change", () => {
@@ -1641,7 +2047,7 @@ const chips = Array.prototype.slice.call(document.querySelectorAll("[data-filter
 const genreButtons = Array.prototype.slice.call(document.querySelectorAll("[data-genre]"));
 
 const FAV_KEY = "az-favs";
-const state = { filter: "all", genre: "all", sort: "default", query: "" };
+const state = { filter: "all", genre: "all", sort: "default", query: "", selected: "football bros" };
 let favorites = new Set();
 let highlightedCard = null;
 let highlightTimeout = null;
@@ -1695,11 +2101,49 @@ function makeIcon(pathData, size) {
     return svg;
 }
 
+const featureTitle = document.getElementById("featureTitle");
+const featureDescription = document.getElementById("featureDescription");
+const featureGenre = document.getElementById("featureGenre");
+const featureStatus = document.getElementById("featureStatus");
+const featureSlot = document.getElementById("featureSlot");
+const featurePlay = document.getElementById("featurePlay");
+const featureMark = document.getElementById("featureMark");
+
+function selectGame(game, shouldScroll) {
+    if (!game) return;
+    state.selected = slug(game);
+    featureTitle.textContent = game.title;
+    featureDescription.textContent = game.description || (game.ready ? "This game is ready to play." : "This game is coming soon.");
+    featureGenre.textContent = game.genre || "Coming soon";
+    featureStatus.textContent = game.ready ? "READY TO PLAY" : "COMING SOON";
+    featureSlot.textContent = String(game.slot).padStart(2, "0") + " / " + String(GAMES.length).padStart(2, "0");
+    featureMark.textContent = game.ready ? initials(game.title) : "?";
+    featurePlay.href = game.ready ? game.folder : "#";
+    featurePlay.classList.toggle("is-disabled", !game.ready);
+    featurePlay.setAttribute("aria-disabled", game.ready ? "false" : "true");
+    document.querySelectorAll(".card").forEach(function (card) {
+        const active = card.dataset.game === state.selected;
+        card.classList.toggle("is-selected", active);
+        card.setAttribute("aria-current", active ? "true" : "false");
+    });
+    if (shouldScroll) {
+        const card = grid.querySelector('[data-game="' + CSS.escape(state.selected) + '"]');
+        if (card) card.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});
+    }
+}
+
+function selectedGame() {
+    return GAMES.find(function (game) { return slug(game) === state.selected; }) || GAMES[0];
+}
+
 function buildCard(game, index) {
     const card = document.createElement("article");
     card.className = "card" + (game.ready ? "" : " is-soon");
     card.style.setProperty("--i", index);
     card.dataset.game = slug(game);
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", "Select " + game.title);
 
     const top = document.createElement("div");
     top.className = "card-top";
@@ -1753,7 +2197,7 @@ function buildCard(game, index) {
         view.className = "play";
         view.dataset.view = slug(game);
         view.setAttribute("aria-label", "View details for " + game.title);
-        view.append(document.createTextNode("View"));
+        view.append(document.createTextNode(document.body.dataset.layout === "og" ? "View" : "Select"));
         foot.append(view);
     } else {
         const tag = document.createElement("span");
@@ -1820,6 +2264,21 @@ function render() {
     resultCount.textContent = shown === total
         ? total + " games"
         : shown + " of " + total + " games";
+
+    let active = list.find(function (game) { return slug(game) === state.selected; });
+    if (!active) active = list.find(function (game) { return game.ready; }) || list[0];
+    if (active) selectGame(active, false);
+    else {
+        featureTitle.textContent = "No games found";
+        featureDescription.textContent = "Try changing your search or filters.";
+        featureGenre.textContent = "Library";
+        featureStatus.textContent = "NO MATCHES";
+        featureSlot.textContent = "— / —";
+        featureMark.textContent = "—";
+        featurePlay.href = "#";
+        featurePlay.classList.add("is-disabled");
+        featurePlay.setAttribute("aria-disabled", "true");
+    }
 }
 
 function resetView() {
@@ -1888,39 +2347,84 @@ sortBtn.addEventListener("click", function () {
 });
 
 grid.addEventListener("click", function (event) {
-    const view = event.target.closest("[data-view]");
-    if (view) {
-        const game = GAMES.find(function (item) { return slug(item) === view.dataset.view; });
-        if (game && game.ready) {
-            gameDialogTitle.textContent = game.title;
-            gameDialogGenre.textContent = game.genre;
-            gameDialogDescription.textContent = game.description;
-            gameDialogPlay.href = game.folder;
+    const viewButton = event.target.closest("[data-view]");
+    if (viewButton && document.body.dataset.layout === "og") {
+        const viewedGame = GAMES.find(function (item) { return slug(item) === viewButton.dataset.view; });
+        if (viewedGame) {
+            gameDialogTitle.textContent = viewedGame.title;
+            gameDialogGenre.textContent = viewedGame.genre || "Game";
+            gameDialogDescription.textContent = viewedGame.description || "Ready to play.";
+            gameDialogPlay.href = viewedGame.ready ? viewedGame.folder : "#";
+            gameDialogPlay.style.display = viewedGame.ready ? "inline-flex" : "none";
             gameDialog.showModal();
         }
         return;
     }
 
     const button = event.target.closest("[data-fav]");
-    if (!button) return;
-
-    const key = button.dataset.fav;
-    const game = GAMES.find(function (item) { return slug(item) === key; });
-
-    if (favorites.has(key)) {
-        favorites.delete(key);
-    } else {
-        favorites.add(key);
+    if (button) {
+        const key = button.dataset.fav;
+        const game = GAMES.find(function (item) { return slug(item) === key; });
+        if (favorites.has(key)) favorites.delete(key); else favorites.add(key);
+        saveFavorites();
+        const on = favorites.has(key);
+        button.setAttribute("aria-pressed", on ? "true" : "false");
+        button.setAttribute("aria-label", (on ? "Remove " : "Add ") + (game ? game.title : "game") + (on ? " from" : " to") + " favorites");
+        if (state.filter === "fav") render();
+        return;
     }
 
-    saveFavorites();
-
-    const on = favorites.has(key);
-    button.setAttribute("aria-pressed", on ? "true" : "false");
-    button.setAttribute("aria-label", (on ? "Remove " : "Add ") + (game ? game.title : "game") + (on ? " from" : " to") + " favorites");
-
-    if (state.filter === "fav") render();
+    const card = event.target.closest(".card");
+    if (!card) return;
+    const game = GAMES.find(function (item) { return slug(item) === card.dataset.game; });
+    if (game) selectGame(game, false);
 });
+
+grid.addEventListener("keydown", function (event) {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const card = event.target.closest(".card");
+    if (!card || event.target.closest("button")) return;
+    event.preventDefault();
+    const game = GAMES.find(function (item) { return slug(item) === card.dataset.game; });
+    if (game && document.body.dataset.layout === "og") {
+        gameDialogTitle.textContent = game.title;
+        gameDialogGenre.textContent = game.genre || "Game";
+        gameDialogDescription.textContent = game.description || "Ready to play.";
+        gameDialogPlay.href = game.ready ? game.folder : "#";
+        gameDialogPlay.style.display = game.ready ? "inline-flex" : "none";
+        gameDialog.showModal();
+    } else if (game) selectGame(game, false);
+});
+
+featurePlay.addEventListener("click", function (event) {
+    const game = selectedGame();
+    if (!game || !game.ready) event.preventDefault();
+});
+
+/* Keyboard navigation mirrors a console home screen. */
+document.addEventListener("keydown", function (event) {
+    const typing = /^(input|textarea|select)$/i.test(event.target.tagName);
+    if (typing || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        const visible = GAMES.filter(matches);
+        if (!visible.length) return;
+        event.preventDefault();
+        let index = visible.findIndex(function (game) { return slug(game) === state.selected; });
+        if (index < 0) index = 0;
+        index = (index + (event.key === "ArrowRight" ? 1 : -1) + visible.length) % visible.length;
+        selectGame(visible[index], true);
+    } else if (event.key === "Enter" && !event.target.closest("button,a")) {
+        const game = selectedGame();
+        if (game && game.ready) window.location.href = game.folder;
+    }
+});
+
+/* The legacy dialog is retained for compatibility but no longer drives the main flow. */
+/*
+    const button = event.target.closest("[data-fav]");
+    if (!button) return;
+
+*/
 
 document.getElementById("gameDialogClose").addEventListener("click", function () {
     gameDialog.close();
@@ -1941,6 +2445,7 @@ function surprise() {
         return item.dataset.game === slug(pick);
     });
     if (!card) return;
+    selectGame(pick, true);
 
     if (highlightTimeout) window.clearTimeout(highlightTimeout);
     if (highlightedCard && highlightedCard !== card) {
