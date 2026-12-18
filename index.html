@@ -2016,15 +2016,18 @@ const GAMES = [
         title: "Time Shooter", folder: "game16/index.html", ready: true, genre: "Shooter",
         description: "Move carefully through each encounter—time advances when you move, so plan every shot."
     },
-    { title: "Slot 17",           folder: "game17/index.html", ready: false },
-    { title: "Slot 18",           folder: "game18/index.html", ready: false },
-    { title: "Slot 19",           folder: "game19/index.html", ready: false },
-    { title: "Slot 20",           folder: "game20/index.html", ready: false },
-    { title: "Slot 21",           folder: "game21/index.html", ready: false },
-    { title: "Slot 22",           folder: "game22/index.html", ready: false },
-    { title: "Slot 23",           folder: "game23/index.html", ready: false },
-    { title: "Slot 24",           folder: "game24/index.html", ready: false },
-    { title: "Slot 25",           folder: "game25/index.html", ready: false }
+    {
+        title: "Slope", folder: "game17/index.html", ready: true, genre: "Timing",
+        description: "Race down a fast-moving 3D course, dodge obstacles, and see how far you can make it."
+    },
+    { title: "Slot 18", folder: "game18/index.html", ready: false },
+    { title: "Slot 19", folder: "game19/index.html", ready: false },
+    { title: "Slot 20", folder: "game20/index.html", ready: false },
+    { title: "Slot 21", folder: "game21/index.html", ready: false },
+    { title: "Slot 22", folder: "game22/index.html", ready: false },
+    { title: "Slot 23", folder: "game23/index.html", ready: false },
+    { title: "Slot 24", folder: "game24/index.html", ready: false },
+    { title: "Slot 25", folder: "game25/index.html", ready: false }
 ];
 
 /* Slot numbers stay fixed even when the grid is filtered or sorted. */
@@ -2118,7 +2121,9 @@ function selectGame(game, shouldScroll) {
     featureStatus.textContent = game.ready ? "READY TO PLAY" : "COMING SOON";
     featureSlot.textContent = String(game.slot).padStart(2, "0") + " / " + String(GAMES.length).padStart(2, "0");
     featureMark.textContent = game.ready ? initials(game.title) : "?";
-    featurePlay.href = game.ready ? game.folder : "#";
+    featurePlay.href = game.ready ? (game.url || game.folder) : "#";
+    featurePlay.target = game.url ? "_blank" : "_self";
+    featurePlay.rel = "noopener noreferrer";
     featurePlay.classList.toggle("is-disabled", !game.ready);
     featurePlay.setAttribute("aria-disabled", game.ready ? "false" : "true");
     document.querySelectorAll(".card").forEach(function (card) {
@@ -2354,7 +2359,9 @@ grid.addEventListener("click", function (event) {
             gameDialogTitle.textContent = viewedGame.title;
             gameDialogGenre.textContent = viewedGame.genre || "Game";
             gameDialogDescription.textContent = viewedGame.description || "Ready to play.";
-            gameDialogPlay.href = viewedGame.ready ? viewedGame.folder : "#";
+            gameDialogPlay.href = viewedGame.ready ? (viewedGame.url || viewedGame.folder) : "#";
+            gameDialogPlay.target = viewedGame.url ? "_blank" : "_self";
+            gameDialogPlay.rel = "noopener noreferrer";
             gameDialogPlay.style.display = viewedGame.ready ? "inline-flex" : "none";
             gameDialog.showModal();
         }
@@ -2390,7 +2397,9 @@ grid.addEventListener("keydown", function (event) {
         gameDialogTitle.textContent = game.title;
         gameDialogGenre.textContent = game.genre || "Game";
         gameDialogDescription.textContent = game.description || "Ready to play.";
-        gameDialogPlay.href = game.ready ? game.folder : "#";
+        gameDialogPlay.href = game.ready ? (game.url || game.folder) : "#";
+        gameDialogPlay.target = game.url ? "_blank" : "_self";
+        gameDialogPlay.rel = "noopener noreferrer";
         gameDialogPlay.style.display = game.ready ? "inline-flex" : "none";
         gameDialog.showModal();
     } else if (game) selectGame(game, false);
